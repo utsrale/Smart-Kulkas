@@ -4,6 +4,8 @@
 
 **Local-first smart fridge & grocery inventory manager powered by AI to help you cut food waste and cook with what you already have.**
 
+<sub>Aplikasi mobile & web pintar untuk memantau isi kulkas, melacak tanggal kedaluwarsa, dan membuat resep otomatis dengan AI.</sub>
+
 ![Expo](https://img.shields.io/badge/Expo-~54-001F3E?style=flat-square&logo=expo&logoColor=white)
 ![React Native](https://img.shields.io/badge/React%20Native-0.81-02A25F?style=flat-square&logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-0068FF?style=flat-square&logo=typescript&logoColor=white)
@@ -15,9 +17,18 @@
 
 ---
 
-## Overview
+## About Smart Kulkas / Tentang Aplikasi
 
-**Smart Kulkas** is a cross-platform mobile and web app built with React Native and Expo that runs on **iOS, Android, and Web**. All inventory and shopping data stays on your device using `AsyncStorage` — no account or backend required. AI features (shelf-life prediction, recipe generation, and waste-reduction tips) are powered by **Google Gemini** with an automatic **OpenRouter** fallback.
+**Smart Kulkas** is a cross-platform **mobile (iOS & Android) and web application** built with React Native and Expo for managing your refrigerator inventory, tracking expiration dates, generating AI-powered recipes, and reducing household food waste.
+
+Sering lupa masih punya bahan makanan di kulkas sampai akhirnya basi? Atau bingung mau masak apa dari bahan yang tersisa? **Smart Kulkas** hadir untuk membantu Anda mencatat stok kulkas dengan cepat, memantau kesegaran setiap bahan, dan memanfaatkannya sebelum terbuang. Semua data tersimpan **100% local-first** di perangkat menggunakan `AsyncStorage` — tanpa perlu login, akun, maupun backend. Fitur AI (prediksi kategori & masa simpan, rekomendasi resep, serta tips anti-food waste) ditenagai oleh **Google Gemini** dengan fallback otomatis ke **OpenRouter**.
+
+### How It Works / Cara Kerja
+
+1. **Add & Auto-Predict** — Catat bahan makanan; AI otomatis memprediksi kategori, masa simpan, dan tips penyimpanan terbaik.
+2. **Track Freshness** — Pantau status *Fresh*, *Use Soon*, dan *Expired* dengan indikator warna yang jelas dari dashboard kulkas.
+3. **Cook with AI** — Pilih bahan yang tersedia di kulkas untuk mendapatkan rekomendasi resep + panduan memasak langkah demi langkah.
+4. **Restock & Review** — Bahan yang hampir habis atau kedaluwarsa otomatis muncul di daftar belanja, lengkap dengan laporan penghematan & dampak lingkungan.
 
 ---
 
