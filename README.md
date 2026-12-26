@@ -4,8 +4,6 @@
 
 **Local-first smart fridge & grocery inventory manager powered by AI to help you cut food waste and cook with what you already have.**
 
-<sub>Aplikasi mobile & web pintar untuk memantau isi kulkas, melacak tanggal kedaluwarsa, dan membuat resep otomatis dengan AI.</sub>
-
 ![Expo](https://img.shields.io/badge/Expo-~54-001F3E?style=flat-square&logo=expo&logoColor=white)
 ![React Native](https://img.shields.io/badge/React%20Native-0.81-02A25F?style=flat-square&logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-0068FF?style=flat-square&logo=typescript&logoColor=white)
@@ -17,18 +15,18 @@
 
 ---
 
-## About Smart Kulkas / Tentang Aplikasi
+## About Smart Kulkas
 
 **Smart Kulkas** is a cross-platform **mobile (iOS & Android) and web application** built with React Native and Expo for managing your refrigerator inventory, tracking expiration dates, generating AI-powered recipes, and reducing household food waste.
 
-Sering lupa masih punya bahan makanan di kulkas sampai akhirnya basi? Atau bingung mau masak apa dari bahan yang tersisa? **Smart Kulkas** hadir untuk membantu Anda mencatat stok kulkas dengan cepat, memantau kesegaran setiap bahan, dan memanfaatkannya sebelum terbuang. Semua data tersimpan **100% local-first** di perangkat menggunakan `AsyncStorage` — tanpa perlu login, akun, maupun backend. Fitur AI (prediksi kategori & masa simpan, rekomendasi resep, serta tips anti-food waste) ditenagai oleh **Google Gemini** dengan fallback otomatis ke **OpenRouter**.
+Forget what's sitting in the back of your fridge until it spoils? Or unsure what to cook with leftover ingredients? **Smart Kulkas** helps you log groceries in seconds, monitor freshness at a glance, and put ingredients to use before they go to waste. All data stays **100% local-first** on your device with `AsyncStorage` — no account, login, or backend required. AI features (category & shelf-life prediction, recipe suggestions, and waste-reduction tips) are powered by **Google Gemini** with an automatic **OpenRouter** fallback.
 
-### How It Works / Cara Kerja
+### How It Works
 
-1. **Add & Auto-Predict** — Catat bahan makanan; AI otomatis memprediksi kategori, masa simpan, dan tips penyimpanan terbaik.
-2. **Track Freshness** — Pantau status *Fresh*, *Use Soon*, dan *Expired* dengan indikator warna yang jelas dari dashboard kulkas.
-3. **Cook with AI** — Pilih bahan yang tersedia di kulkas untuk mendapatkan rekomendasi resep + panduan memasak langkah demi langkah.
-4. **Restock & Review** — Bahan yang hampir habis atau kedaluwarsa otomatis muncul di daftar belanja, lengkap dengan laporan penghematan & dampak lingkungan.
+1. **Add & Auto-Predict** — Log a grocery item and let AI predict its category, estimated shelf life, and best storage tips.
+2. **Track Freshness** — Monitor *Fresh*, *Use Soon*, and *Expired* items at a glance with color-coded indicators on the dashboard.
+3. **Cook with AI** — Select ingredients you already have in the fridge to generate recipes with step-by-step cooking instructions.
+4. **Restock & Review** — Expiring or depleted items automatically surface in your shopping list, alongside savings and CO₂ impact analytics.
 
 ---
 
