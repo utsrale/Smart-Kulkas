@@ -1,6 +1,7 @@
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import { IngredientPicker, PickerItem } from '@/components/ui/ingredient-picker';
 import { showToast } from '@/components/ui/toast';
+import { Theme } from '@/constants/theme';
 import { useFocusEffect, useRouter } from 'expo-router';
 import React, { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -103,7 +104,7 @@ export default function RecipesScreen() {
             <View style={styles.header}>
                 <View style={styles.headerTop}>
                     <Text style={styles.headerTitle}>{t('recipes.title')}</Text>
-                    <IconSymbol name="sparkles" size={24} color="#8e44ad" />
+                    <IconSymbol name="sparkles" size={22} color={Theme.colors.accent} />
                 </View>
                 <Text style={styles.headerSubtitle}>
                     {ingredientItems.length > 0
@@ -116,30 +117,30 @@ export default function RecipesScreen() {
                 {/* Satu-satunya pintu: pilih bahan (membuka sheet) */}
                 {isLoading ? (
                     <View style={styles.loadingCard}>
-                        <ActivityIndicator size="large" color="#8e44ad" />
+                        <ActivityIndicator size="large" color={Theme.colors.accent} />
                         <Text style={styles.loadingText}>{t('recipes.generating')}</Text>
                     </View>
                 ) : ingredientItems.length > 0 && (
                     <TouchableOpacity
                         style={styles.entryCard}
                         onPress={() => setPickerVisible(true)}
-                        activeOpacity={0.7}
+                        activeOpacity={0.75}
                     >
                         <View style={styles.entryIcon}>
-                            <IconSymbol name="refrigerator" size={22} color="#8e44ad" />
+                            <IconSymbol name="refrigerator" size={22} color={Theme.colors.accent} />
                         </View>
                         <View style={styles.entryTextWrap}>
                             <Text style={styles.entryTitle}>{t('recipes.chooseIngredients')}</Text>
                             <Text style={styles.entrySubtitle}>{entrySubtitle}</Text>
                         </View>
-                        <IconSymbol name="chevron.right" size={20} color="#94a3b8" />
+                        <IconSymbol name="chevron.right" size={20} color={Theme.colors.textMuted} />
                     </TouchableOpacity>
                 )}
 
                 {ingredientItems.length === 0 && (
                     <View style={styles.emptyIngredients}>
                         <View style={styles.emptyIconCircle}>
-                            <IconSymbol name="refrigerator" size={40} color="#cbd5e1" />
+                            <IconSymbol name="refrigerator" size={38} color={Theme.colors.textMuted} />
                         </View>
                         <Text style={styles.emptyText}>{t('recipes.subtitleEmpty')}</Text>
                     </View>
@@ -159,20 +160,20 @@ export default function RecipesScreen() {
                                 <Text style={styles.recipeDesc} numberOfLines={2}>{recipe.description}</Text>
                                 <View style={styles.metaRow}>
                                     <View style={styles.metaBadge}>
-                                        <IconSymbol name="clock.fill" size={12} color="#64748b" />
+                                        <IconSymbol name="clock.fill" size={12} color={Theme.colors.textSecondary} />
                                         <Text style={styles.metaText}>{recipe.prepTime}</Text>
                                     </View>
-                                    <View style={[styles.metaBadge, { backgroundColor: '#fef3c7' }]}>
-                                        <Text style={[styles.metaText, { color: '#92400e' }]}>{t('recipes.difficulty', { difficulty: recipe.difficulty })}</Text>
+                                    <View style={[styles.metaBadge, { backgroundColor: Theme.colors.warningBg }]}>
+                                        <Text style={[styles.metaText, { color: Theme.colors.warning }]}>{t('recipes.difficulty', { difficulty: recipe.difficulty })}</Text>
                                     </View>
-                                    <View style={styles.metaBadge}>
-                                        <Text style={styles.metaText}>🔥 {recipe.calories}</Text>
+                                    <View style={[styles.metaBadge, { backgroundColor: Theme.colors.dangerBg }]}>
+                                        <Text style={[styles.metaText, { color: Theme.colors.danger }]}>🔥 {recipe.calories}</Text>
                                     </View>
                                 </View>
                             </View>
                             <View style={styles.viewRecipeBtn}>
                                 <Text style={styles.viewRecipeText}>{t('recipes.openDetails')}</Text>
-                                <IconSymbol name="chevron.right" size={16} color="#8e44ad" />
+                                <IconSymbol name="chevron.right" size={16} color={Theme.colors.accent} />
                             </View>
                         </TouchableOpacity>
                     ))}
@@ -201,69 +202,67 @@ export default function RecipesScreen() {
 }
 
 const styles = StyleSheet.create({
-    container: { flex: 1, backgroundColor: '#f8fafc' },
-    header: { paddingTop: 60, paddingHorizontal: 24, paddingBottom: 20, backgroundColor: '#fff', borderBottomWidth: 1, borderColor: '#f1f5f9' },
-    headerTop: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 4 },
-    headerTitle: { fontSize: 26, fontWeight: '900', color: '#1e293b' },
-    headerSubtitle: { fontSize: 14, color: '#64748b', lineHeight: 20, maxWidth: '90%', fontWeight: '500' },
+    container: { flex: 1, backgroundColor: Theme.colors.bg },
+    header: { paddingTop: 56, paddingHorizontal: Theme.spacing.xl, paddingBottom: Theme.spacing.xl, backgroundColor: Theme.colors.surface, borderBottomWidth: 1, borderColor: Theme.colors.border },
+    headerTop: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 4 },
+    headerTitle: { ...Theme.typography.title, color: Theme.colors.textPrimary },
+    headerSubtitle: { ...Theme.typography.bodySmall, color: Theme.colors.textSecondary, maxWidth: '92%' },
 
-    content: { padding: 24, paddingBottom: 120 },
+    content: { padding: Theme.spacing.xl, paddingBottom: 120 },
 
     entryCard: {
         flexDirection: 'row',
         alignItems: 'center',
         gap: 14,
-        backgroundColor: '#fff',
-        borderRadius: 20,
+        backgroundColor: Theme.colors.surface,
+        borderRadius: Theme.radius.lg,
         padding: 18,
-        borderWidth: 1.5,
-        borderColor: '#ede9fe',
-        boxShadow: '0 4px 10px rgba(0, 0, 0, 0.05)',
-        elevation: 3,
+        borderWidth: 1,
+        borderColor: Theme.colors.border,
+        ...Theme.shadows.card,
     },
     entryIcon: {
         width: 44,
         height: 44,
         borderRadius: 22,
-        backgroundColor: '#f5f3ff',
+        backgroundColor: Theme.colors.accentSoft,
         justifyContent: 'center',
         alignItems: 'center',
     },
     entryTextWrap: { flex: 1 },
-    entryTitle: { fontSize: 17, fontWeight: '800', color: '#5b21b6' },
-    entrySubtitle: { fontSize: 13, color: '#94a3b8', marginTop: 3 },
+    entryTitle: { ...Theme.typography.cardTitle, color: Theme.colors.textPrimary },
+    entrySubtitle: { ...Theme.typography.bodySmall, color: Theme.colors.textSecondary, marginTop: 2 },
 
-    emptyIngredients: { alignItems: 'center', paddingVertical: 40, paddingHorizontal: 20 },
-    emptyIconCircle: { width: 80, height: 80, borderRadius: 40, backgroundColor: '#f1f5f9', justifyContent: 'center', alignItems: 'center', marginBottom: 20 },
-    emptyText: { color: '#94a3b8', fontSize: 14, textAlign: 'center', lineHeight: 22, fontWeight: '500' },
+    emptyIngredients: { alignItems: 'center', paddingVertical: 40, paddingHorizontal: Theme.spacing.xl },
+    emptyIconCircle: { width: 76, height: 76, borderRadius: 38, backgroundColor: Theme.colors.surfaceMuted, justifyContent: 'center', alignItems: 'center', marginBottom: Theme.spacing.lg },
+    emptyText: { color: Theme.colors.textSecondary, fontSize: 14, textAlign: 'center', lineHeight: 21 },
 
-    recipeList: { gap: 20, marginTop: 28 },
-    recipeCard: { backgroundColor: '#fff', borderRadius: 20, padding: 20, borderWidth: 1, borderColor: '#f1f5f9', boxShadow: '0 4px 10px rgba(0, 0, 0, 0.06)', elevation: 3 },
-    recipeHeader: { marginBottom: 12 },
-    recipeTitle: { fontSize: 20, fontWeight: '800', color: '#0f172a', marginBottom: 8 },
-    recipeDesc: { fontSize: 14, color: '#64748b', lineHeight: 22, marginBottom: 16 },
-    metaRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-    metaBadge: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#f1f5f9', paddingHorizontal: 10, paddingVertical: 6, borderRadius: 10, gap: 6 },
-    metaText: { fontSize: 12, color: '#475569', fontWeight: '700' },
-    viewRecipeBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderTopWidth: 1.5, borderColor: '#f8fafc', paddingTop: 16, marginTop: 4 },
-    viewRecipeText: { fontSize: 15, fontWeight: '800', color: '#8e44ad' },
+    recipeList: { gap: Theme.spacing.lg, marginTop: Theme.spacing.xxl },
+    recipeCard: { backgroundColor: Theme.colors.surface, borderRadius: Theme.radius.lg, padding: Theme.spacing.xl, borderWidth: 1, borderColor: Theme.colors.border, ...Theme.shadows.card },
+    recipeHeader: { marginBottom: Theme.spacing.md },
+    recipeTitle: { fontSize: 19, fontWeight: '800', color: Theme.colors.textPrimary, marginBottom: 6 },
+    recipeDesc: { ...Theme.typography.bodySmall, color: Theme.colors.textSecondary, lineHeight: 21, marginBottom: 14 },
+    metaRow: { flexDirection: 'row', flexWrap: 'wrap', gap: Theme.spacing.sm },
+    metaBadge: { flexDirection: 'row', alignItems: 'center', backgroundColor: Theme.colors.surfaceMuted, paddingHorizontal: 10, paddingVertical: 5, borderRadius: Theme.radius.sm, gap: 5 },
+    metaText: { fontSize: 12, color: Theme.colors.textSecondary, fontWeight: '700' },
+    viewRecipeBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, borderTopWidth: 1, borderColor: Theme.colors.borderSubtle, paddingTop: 14, marginTop: 4 },
+    viewRecipeText: { fontSize: 14, fontWeight: '700', color: Theme.colors.accent },
 
-    hintText: { color: '#94a3b8', fontSize: 13, textAlign: 'center', lineHeight: 20, marginTop: 28, paddingHorizontal: 16 },
+    hintText: { color: Theme.colors.textMuted, fontSize: 13, textAlign: 'center', lineHeight: 20, marginTop: 28, paddingHorizontal: Theme.spacing.lg },
 
     loadingCard: {
         alignItems: 'center',
-        backgroundColor: '#fff',
-        borderRadius: 20,
+        backgroundColor: Theme.colors.surface,
+        borderRadius: Theme.radius.lg,
         paddingVertical: 40,
         borderWidth: 1,
-        borderColor: '#f1f5f9',
-        boxShadow: '0 4px 10px rgba(0, 0, 0, 0.05)',
-        elevation: 2,
+        borderColor: Theme.colors.border,
+        ...Theme.shadows.card,
     },
     loadingText: {
         fontSize: 15,
-        fontWeight: '700',
-        color: '#64748b',
-        marginTop: 16,
+        fontWeight: '600',
+        color: Theme.colors.textSecondary,
+        marginTop: Theme.spacing.lg,
     },
 });

@@ -1,5 +1,5 @@
 import '@/src/utils/silenceKnownWarnings'; // tekan warning pointerEvents dari react-navigation (library)
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
+import { DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useState } from 'react';
@@ -8,18 +8,28 @@ import 'react-native-reanimated';
 
 import SplashScreen from '@/components/splash-screen';
 import { AppToast } from '@/components/ui/toast';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { Theme } from '@/constants/theme';
 import { AuthProvider } from '@/src/contexts/AuthContext';
 import { initI18n } from '@/src/i18n';
 import { requestNotificationPermission } from '@/src/utils/notifications';
+
+const WarmOrganicNavTheme = {
+  ...DefaultTheme,
+  colors: {
+    ...DefaultTheme.colors,
+    background: Theme.colors.bg,
+    card: Theme.colors.surface,
+    border: Theme.colors.border,
+    primary: Theme.colors.primary,
+    text: Theme.colors.textPrimary,
+  },
+};
 
 export const unstable_settings = {
   anchor: '(tabs)',
 };
 
 function RootLayoutNav() {
-  const colorScheme = useColorScheme();
-
   useEffect(() => {
     // Tidak ada login lagi — app berjalan lokal penuh.
     // Minta izin notifikasi hanya untuk reminder kadaluwarsa (native).
@@ -27,14 +37,14 @@ function RootLayoutNav() {
   }, []);
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+    <ThemeProvider value={WarmOrganicNavTheme}>
       <Stack>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="add" options={{ headerShown: false, presentation: 'modal' }} />
         <Stack.Screen name="recipe-detail" options={{ headerShown: false }} />
         <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
       </Stack>
-      <StatusBar style="auto" />
+      <StatusBar style="dark" />
     </ThemeProvider>
   );
 }
@@ -51,8 +61,8 @@ export default function RootLayout() {
 
   if (!i18nReady) {
     return (
-      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#f6f8f7' }}>
-        <ActivityIndicator size="large" color="#13ec6d" />
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: Theme.colors.bg }}>
+        <ActivityIndicator size="large" color={Theme.colors.primary} />
       </View>
     );
   }

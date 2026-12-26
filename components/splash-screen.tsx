@@ -1,4 +1,5 @@
 import { IconSymbol } from '@/components/ui/icon-symbol';
+import { Theme } from '@/constants/theme';
 import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -28,9 +29,9 @@ export default function SplashScreen({ onFinish }: { onFinish: () => void }) {
             <Animated.View style={[styles.content, { opacity, transform: [{ scale }] }]}>
                 {/* Logo — identik dengan halaman login lama */}
                 <View style={styles.logoCircle}>
-                    <IconSymbol name="refrigerator.fill" size={48} color="#13ec6d" />
+                    <IconSymbol name="refrigerator.fill" size={48} color={Theme.colors.textOnPrimary} />
                     <View style={styles.ecoBadge}>
-                        <IconSymbol name="leaf.fill" size={20} color="#13ec6d" />
+                        <IconSymbol name="leaf.fill" size={20} color={Theme.colors.primaryDark} />
                     </View>
                 </View>
                 <Text style={styles.title}>{t('splash.appName')}</Text>
@@ -51,45 +52,44 @@ const styles = StyleSheet.create({
         bottom: 0,
         zIndex: 1000,
         elevation: 1000,
-        backgroundColor: '#f6f8f7',
+        backgroundColor: Theme.colors.surfaceGreen,
         justifyContent: 'center',
         alignItems: 'center',
     },
     content: {
         alignItems: 'center',
-        paddingHorizontal: 32,
+        paddingHorizontal: Theme.spacing.xxxl,
     },
     logoCircle: {
         width: 96,
         height: 96,
         borderRadius: 48,
-        backgroundColor: '#13ec6d15',
+        backgroundColor: Theme.colors.primary,
         justifyContent: 'center',
         alignItems: 'center',
         position: 'relative',
         marginBottom: 28,
-        boxShadow: '0 10px 30px rgba(19, 236, 109, 0.25)',
-        elevation: 6,
+        ...Theme.shadows.fab,
     },
     ecoBadge: {
         position: 'absolute',
         top: 0,
         right: 0,
-        backgroundColor: '#fff',
+        backgroundColor: Theme.colors.surface,
         borderRadius: 15,
+        borderWidth: 1,
+        borderColor: Theme.colors.border,
         padding: 4,
-        boxShadow: '0 2px 6px rgba(0, 0, 0, 0.08)',
-        elevation: 2,
+        ...Theme.shadows.card,
     },
     title: {
-        fontSize: 30,
-        fontWeight: '800',
-        color: '#0f172a',
-        letterSpacing: 0.5,
+        ...Theme.typography.display,
+        color: Theme.colors.textPrimary,
+        letterSpacing: 0.3,
     },
     tagline: {
-        fontSize: 14,
-        color: '#64748b',
+        ...Theme.typography.body,
+        color: Theme.colors.textSecondary,
         marginTop: 10,
         textAlign: 'center',
     },

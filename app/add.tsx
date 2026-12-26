@@ -1,5 +1,6 @@
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import { showToast } from '@/components/ui/toast';
+import { Theme } from '@/constants/theme';
 import { useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -132,7 +133,7 @@ export default function AddItemScreen() {
             {/* Top Bar with Back Button */}
             <View style={styles.topBar}>
                 <Pressable style={styles.backBtn} onPress={() => router.back()}>
-                    <IconSymbol name="arrow.left" size={24} color="#1e293b" />
+                    <IconSymbol name="arrow.left" size={22} color={Theme.colors.textPrimary} />
                 </Pressable>
             </View>
 
@@ -157,7 +158,7 @@ export default function AddItemScreen() {
                                         <TextInput
                                             style={styles.input}
                                             placeholder={t('add.itemNamePlaceholder')}
-                                            placeholderTextColor="#94a3b8"
+                                            placeholderTextColor={Theme.colors.textMuted}
                                             value={itemName}
                                             onChangeText={setItemName}
                                         />
@@ -199,14 +200,14 @@ export default function AddItemScreen() {
                                                         }
                                                     }}
                                                     style={{
-                                                        backgroundColor: '#fff',
-                                                        border: '1.5px solid #e2e8f0',
-                                                        borderRadius: 10,
-                                                        paddingLeft: 16,
-                                                        paddingRight: 16,
+                                                        backgroundColor: Theme.colors.surface,
+                                                        border: `1.5px solid ${Theme.colors.borderStrong}`,
+                                                        borderRadius: Theme.radius.sm,
+                                                        paddingLeft: 14,
+                                                        paddingRight: 14,
                                                         height: 50,
-                                                        fontSize: 16,
-                                                        color: '#1e293b',
+                                                        fontSize: 15,
+                                                        color: Theme.colors.textPrimary,
                                                         fontFamily: 'inherit',
                                                         width: '100%',
                                                         boxSizing: 'border-box' as any,
@@ -215,7 +216,7 @@ export default function AddItemScreen() {
                                             ) : (
                                                 <View style={styles.inputControl}>
                                                     <Text style={styles.inputText}>{formatDate(expiredDate)}</Text>
-                                                    <IconSymbol name="calendar" size={20} color="#94a3b8" />
+                                                    <IconSymbol name="calendar" size={20} color={Theme.colors.textMuted} />
                                                 </View>
                                             )}
                                         </View>
@@ -236,8 +237,8 @@ export default function AddItemScreen() {
                                                             flex: 1,
                                                             textAlign: 'center',
                                                             fontSize: 16,
-                                                            fontWeight: 800,
-                                                            color: '#1e293b',
+                                                            fontWeight: 700,
+                                                            color: Theme.colors.textPrimary,
                                                             border: 'none',
                                                             outline: 'none',
                                                             background: 'transparent',
@@ -272,20 +273,20 @@ export default function AddItemScreen() {
                                     <View style={styles.guideContent}>
                                         {isAiPredicting ? (
                                             <View style={styles.guideLoading}>
-                                                <ActivityIndicator size="small" color="#2d9254" />
+                                                <ActivityIndicator size="small" color={Theme.colors.success} />
                                                 <Text style={styles.guideLoadingText}>{t('add.analyzing')}</Text>
                                             </View>
                                         ) : itemName.length >= 2 ? (
                                             <View>
                                                 <Text style={styles.guideText}>
-                                                    {t('add.guideFor')} <Text style={{fontWeight: '700'}}>&quot;{selectedCategory ? t('category.' + selectedCategory) : itemName}&quot;</Text>:
+                                                    {t('add.guideFor')} <Text style={{fontWeight: '700', color: Theme.colors.textPrimary}}>&quot;{selectedCategory ? t('category.' + selectedCategory) : itemName}&quot;</Text>:
                                                 </Text>
                                                 <Text style={styles.guideText}>
                                                     {aiReason || t('add.guideDefault')}
                                                 </Text>
                                                 {predictedShelfLife && (
                                                     <View style={styles.shelfLifeBadge}>
-                                                        <IconSymbol name="clock.arrow.circlepath" size={16} color="#065f46" />
+                                                        <IconSymbol name="clock.arrow.circlepath" size={16} color={Theme.colors.successDark} />
                                                         <Text style={styles.shelfLifeText}>{t('add.estimated', { days: predictedShelfLife })}</Text>
                                                     </View>
                                                 )}
@@ -320,53 +321,53 @@ export default function AddItemScreen() {
 }
 
 const styles = StyleSheet.create({
-    container: { flex: 1, backgroundColor: '#f1f5f9' },
-    topBar: { paddingHorizontal: 24, paddingTop: Platform.OS === 'ios' ? 64 : 24, paddingBottom: 16 },
-    backBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#fff', justifyContent: 'center', alignItems: 'center', boxShadow: '0 4px 8px rgba(0, 0, 0, 0.1)', elevation: 4 },
-    
-    scrollContent: { paddingBottom: 60 },
-    contentWrapper: { alignItems: 'center', paddingHorizontal: 24 },
-    
-    mainCard: { width: '100%', maxWidth: 1040, backgroundColor: '#fff', borderRadius: 16, overflow: 'hidden', boxShadow: '0 10px 30px rgba(0, 0, 0, 0.12)', elevation: 10, marginTop: 10 },
-    cardHeader: { backgroundColor: '#2d9254', paddingVertical: 18, alignItems: 'center' },
-    cardHeaderTitle: { color: '#fff', fontSize: 20, fontWeight: '700', letterSpacing: 0.5 },
-    
-    mainCardBody: { padding: 20 },
-    mainCardFlex: { gap: 20 },
-    rowLayout: { flexDirection: 'row', gap: 16 },
-    formSection: { gap: 16 },
-    guideSection: { backgroundColor: '#f8fafc', borderRadius: 12, borderWidth: 1, borderColor: '#e2e8f0', minHeight: 180 },
-    
-    inputGroup: { gap: 8 },
-    label: { fontSize: 13, fontWeight: '800', color: '#475569', textTransform: 'uppercase', letterSpacing: 0.5 },
-    input: { backgroundColor: '#fff', borderWidth: 1.5, borderColor: '#e2e8f0', borderRadius: 10, paddingHorizontal: 16, height: 50, fontSize: 16, color: '#1e293b' },
-    inputControl: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#fff', borderWidth: 1.5, borderColor: '#e2e8f0', borderRadius: 10, paddingHorizontal: 16, height: 50 },
-    inputText: { flex: 1, fontSize: 16, color: '#1e293b' },
-    
-    categoryGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-    categoryBtn: { flexDirection: 'row', alignItems: 'center', width: '48%', backgroundColor: '#fff', borderWidth: 1.5, borderColor: '#e2e8f0', borderRadius: 10, padding: 10, gap: 8 },
-    categoryBtnSelected: { backgroundColor: '#f0fdf4', borderColor: '#22c55e', borderWidth: 2 },
-    categoryBtnIcon: { fontSize: 20 },
-    categoryBtnLabel: { fontSize: 12, fontWeight: '700', color: '#64748b', flexShrink: 1 },
-    categoryBtnLabelSelected: { color: '#166534' },
-    
-    stepperControl: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#fff', borderWidth: 1.5, borderColor: '#e2e8f0', borderRadius: 10, height: 50, overflow: 'hidden' },
-    stepBtn: { width: 44, height: '100%', justifyContent: 'center', alignItems: 'center', backgroundColor: '#f8fafc' },
-    stepBtnText: { fontSize: 22, fontWeight: '600', color: '#475569' },
-    stepperInput: { flex: 1, textAlign: 'center', fontSize: 16, fontWeight: '800', color: '#1e293b' },
-    
-    guideBanner: { backgroundColor: '#ecfdf5', paddingVertical: 10, paddingHorizontal: 16, borderBottomWidth: 1.5, borderColor: '#d1fae5' },
-    guideBannerText: { color: '#065f46', fontSize: 13, fontWeight: '900', textTransform: 'uppercase', letterSpacing: 0.8 },
-    guideContent: { padding: 16, gap: 12 },
-    guideText: { fontSize: 14, color: '#475569', lineHeight: 22 },
-    guidePlaceholder: { fontSize: 13, color: '#94a3b8', fontStyle: 'italic', lineHeight: 20 },
-    guideLoading: { alignItems: 'center', paddingVertical: 24, gap: 10 },
-    guideLoadingText: { fontSize: 13, color: '#64748b' },
-    
-    shelfLifeBadge: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#d1fae5', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 20, alignSelf: 'flex-start', gap: 6, marginTop: 4 },
-    shelfLifeText: { fontSize: 13, fontWeight: '800', color: '#065f46' },
-    
-    submitBtn: { backgroundColor: '#2d9254', height: 56, borderRadius: 10, justifyContent: 'center', alignItems: 'center', marginTop: 16, boxShadow: '0 4px 10px rgba(45, 146, 84, 0.3)', elevation: 4, cursor: 'pointer' as any },
-    submitBtnText: { color: '#fff', fontSize: 18, fontWeight: '800' },
+    container: { flex: 1, backgroundColor: Theme.colors.bg },
+    topBar: { paddingHorizontal: Theme.spacing.xl, paddingTop: Platform.OS === 'ios' ? 60 : 24, paddingBottom: Theme.spacing.md },
+    backBtn: { width: 42, height: 42, borderRadius: 21, backgroundColor: Theme.colors.surface, borderWidth: 1, borderColor: Theme.colors.border, justifyContent: 'center', alignItems: 'center', ...Theme.shadows.card },
+
+    scrollContent: { paddingBottom: 80 },
+    contentWrapper: { alignItems: 'center', paddingHorizontal: Theme.spacing.xl },
+
+    mainCard: { width: '100%', maxWidth: 1040, backgroundColor: Theme.colors.surface, borderRadius: Theme.radius.lg, borderWidth: 1, borderColor: Theme.colors.border, overflow: 'hidden', ...Theme.shadows.elevated, marginTop: 8 },
+    cardHeader: { backgroundColor: Theme.colors.primaryDark, paddingVertical: 18, alignItems: 'center' },
+    cardHeaderTitle: { color: Theme.colors.textOnPrimary, fontSize: 19, fontWeight: '700', letterSpacing: 0.2 },
+
+    mainCardBody: { padding: Theme.spacing.xl },
+    mainCardFlex: { gap: Theme.spacing.xl },
+    rowLayout: { flexDirection: 'row', gap: Theme.spacing.lg },
+    formSection: { gap: Theme.spacing.lg },
+    guideSection: { backgroundColor: Theme.colors.surfaceGreen, borderRadius: Theme.radius.md, borderWidth: 1, borderColor: Theme.colors.successBorder, minHeight: 168, overflow: 'hidden' },
+
+    inputGroup: { gap: Theme.spacing.sm },
+    label: { ...Theme.typography.label, color: Theme.colors.textSecondary },
+    input: { backgroundColor: Theme.colors.surface, borderWidth: 1.5, borderColor: Theme.colors.borderStrong, borderRadius: Theme.radius.sm, paddingHorizontal: 14, height: 50, fontSize: 15, color: Theme.colors.textPrimary },
+    inputControl: { flexDirection: 'row', alignItems: 'center', backgroundColor: Theme.colors.surface, borderWidth: 1.5, borderColor: Theme.colors.borderStrong, borderRadius: Theme.radius.sm, paddingHorizontal: 14, height: 50 },
+    inputText: { flex: 1, fontSize: 15, color: Theme.colors.textPrimary },
+
+    categoryGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: Theme.spacing.sm },
+    categoryBtn: { flexDirection: 'row', alignItems: 'center', width: '48%', backgroundColor: Theme.colors.surface, borderWidth: 1.5, borderColor: Theme.colors.border, borderRadius: Theme.radius.sm, padding: 10, gap: Theme.spacing.sm },
+    categoryBtnSelected: { backgroundColor: Theme.colors.primarySoft, borderColor: Theme.colors.primaryDark, borderWidth: 1.5 },
+    categoryBtnIcon: { fontSize: 19 },
+    categoryBtnLabel: { fontSize: 13, fontWeight: '600', color: Theme.colors.textSecondary, flexShrink: 1 },
+    categoryBtnLabelSelected: { color: Theme.colors.primaryDark, fontWeight: '700' },
+
+    stepperControl: { flexDirection: 'row', alignItems: 'center', backgroundColor: Theme.colors.surface, borderWidth: 1.5, borderColor: Theme.colors.borderStrong, borderRadius: Theme.radius.sm, height: 50, overflow: 'hidden' },
+    stepBtn: { width: 42, height: '100%', justifyContent: 'center', alignItems: 'center', backgroundColor: Theme.colors.surfaceMuted },
+    stepBtnText: { fontSize: 20, fontWeight: '600', color: Theme.colors.textPrimary },
+    stepperInput: { flex: 1, textAlign: 'center', fontSize: 16, fontWeight: '700', color: Theme.colors.textPrimary },
+
+    guideBanner: { backgroundColor: Theme.colors.successBg, paddingVertical: 10, paddingHorizontal: Theme.spacing.lg, borderBottomWidth: 1, borderColor: Theme.colors.successBorder },
+    guideBannerText: { color: Theme.colors.successDark, fontSize: 13, fontWeight: '700' },
+    guideContent: { padding: Theme.spacing.lg, gap: 10 },
+    guideText: { ...Theme.typography.bodySmall, color: Theme.colors.textSecondary, lineHeight: 21 },
+    guidePlaceholder: { ...Theme.typography.bodySmall, color: Theme.colors.textMuted, fontStyle: 'italic' },
+    guideLoading: { alignItems: 'center', paddingVertical: Theme.spacing.xl, gap: 10 },
+    guideLoadingText: { ...Theme.typography.bodySmall, color: Theme.colors.textSecondary },
+
+    shelfLifeBadge: { flexDirection: 'row', alignItems: 'center', backgroundColor: Theme.colors.successBg, borderWidth: 1, borderColor: Theme.colors.successBorder, paddingHorizontal: 12, paddingVertical: 6, borderRadius: Theme.radius.pill, alignSelf: 'flex-start', gap: 6, marginTop: 4 },
+    shelfLifeText: { fontSize: 13, fontWeight: '700', color: Theme.colors.successDark },
+
+    submitBtn: { backgroundColor: Theme.colors.primaryDark, height: 54, borderRadius: Theme.radius.md, justifyContent: 'center', alignItems: 'center', marginTop: Theme.spacing.lg, ...Theme.shadows.fab, cursor: 'pointer' as any },
+    submitBtnText: { color: Theme.colors.textOnPrimary, fontSize: 16, fontWeight: '700' },
 
 });

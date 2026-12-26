@@ -1,6 +1,7 @@
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import { ConfirmModal } from '@/components/ui/confirm-modal';
 import { showToast } from '@/components/ui/toast';
+import { Theme } from '@/constants/theme';
 import { useFocusEffect } from 'expo-router';
 import React, { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -166,11 +167,11 @@ export default function ShopScreen() {
                 {/* Search/Add Input */}
                 <View style={styles.inputContainer}>
                     <View style={styles.inputWrapper}>
-                        <IconSymbol name="plus" size={20} color="#94a3b8" />
+                        <IconSymbol name="plus" size={20} color={Theme.colors.textMuted} />
                         <TextInput
                             style={styles.input}
                             placeholder={t('shop.addPlaceholder')}
-                            placeholderTextColor="#94a3b8"
+                            placeholderTextColor={Theme.colors.textMuted}
                             value={newItemText}
                             onChangeText={setNewItemText}
                             onSubmitEditing={addPersonalItem}
@@ -186,7 +187,7 @@ export default function ShopScreen() {
                     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.suggestionsRow}>
                         {suggestions.map((s, idx) => (
                             <TouchableOpacity key={idx} style={styles.suggestionPill} onPress={() => addFromSuggestion(s)}>
-                                <IconSymbol name="plus" size={14} color="#13ec6d" />
+                                <IconSymbol name="plus" size={14} color={Theme.colors.primaryDark} />
                                 <Text style={styles.suggestionText}>{s}</Text>
                             </TouchableOpacity>
                         ))}
@@ -197,67 +198,79 @@ export default function ShopScreen() {
                 {fridgeItems.length > 0 && (
                     <View style={styles.section}>
                         <View style={styles.sectionHeaderRow}>
-                            <IconSymbol name="refrigerator" size={18} color="#13ec6d" />
+                            <IconSymbol name="refrigerator" size={18} color={Theme.colors.primary} />
                             <Text style={styles.sectionLabel}>{t('shop.needToRebuy')}</Text>
                         </View>
                         <Text style={styles.sectionHint}>{t('shop.rebuyHint')}</Text>
-                        {fridgeItems.map(item => (
-                            <TouchableOpacity
-                                key={item.id}
-                                style={[styles.listItem, item.checked && styles.listItemChecked]}
-                                onPress={() => toggleItem(item.id, 'fridge')}
-                                activeOpacity={0.7}
-                            >
-                                <IconSymbol
-                                    name={item.checked ? "checkmark.circle.fill" : "checkmark.circle"}
-                                    size={22}
-                                    color={item.checked ? "#13ec6d" : "#cbd5e1"}
-                                />
-                                <View style={styles.itemContent}>
-                                    <Text style={[styles.itemName, item.checked && styles.textChecked]}>{item.text}</Text>
-                                    <Text style={styles.itemSubtitle}>{item.subtitle}</Text>
-                                </View>
-                                <Text style={styles.itemAmount}>{item.amount}</Text>
-                            </TouchableOpacity>
-                        ))}
+                        <View style={styles.listCard}>
+                            {fridgeItems.map((item, idx) => (
+                                <TouchableOpacity
+                                    key={item.id}
+                                    style={[
+                                        styles.listItem,
+                                        idx === fridgeItems.length - 1 && styles.listItemLast,
+                                        item.checked && styles.listItemChecked,
+                                    ]}
+                                    onPress={() => toggleItem(item.id, 'fridge')}
+                                    activeOpacity={0.7}
+                                >
+                                    <IconSymbol
+                                        name={item.checked ? "checkmark.circle.fill" : "checkmark.circle"}
+                                        size={22}
+                                        color={item.checked ? Theme.colors.success : Theme.colors.borderStrong}
+                                    />
+                                    <View style={styles.itemContent}>
+                                        <Text style={[styles.itemName, item.checked && styles.textChecked]}>{item.text}</Text>
+                                        <Text style={styles.itemSubtitle}>{item.subtitle}</Text>
+                                    </View>
+                                    <Text style={styles.itemAmount}>{item.amount}</Text>
+                                </TouchableOpacity>
+                            ))}
+                        </View>
                     </View>
                 )}
 
                 {/* Personal List */}
                 <View style={styles.section}>
                     <View style={styles.sectionHeaderRow}>
-                        <IconSymbol name="pencil" size={18} color="#64748b" />
+                        <IconSymbol name="pencil" size={18} color={Theme.colors.textSecondary} />
                         <Text style={styles.sectionLabel}>{t('shop.personalList')}</Text>
                     </View>
-                    {personalItems.length === 0 ? (
-                        <View style={styles.emptyPersonal}>
-                            <Text style={styles.emptyText}>{t('shop.personalEmpty')}</Text>
-                        </View>
-                    ) : (
-                        personalItems.map(item => (
-                            <TouchableOpacity
-                                key={item.id}
-                                style={[styles.listItem, item.checked && styles.listItemChecked]}
-                                onPress={() => toggleItem(item.id, 'personal')}
-                                activeOpacity={0.7}
-                            >
-                                <IconSymbol
-                                    name={item.checked ? "checkmark.circle.fill" : "checkmark.circle"}
-                                    size={22}
-                                    color={item.checked ? "#13ec6d" : "#cbd5e1"}
-                                />
-                                <View style={styles.itemContent}>
-                                    <Text style={[styles.itemName, item.checked && styles.textChecked]}>{item.text}</Text>
-                                </View>
-                                <TouchableOpacity onPress={() => deletePersonalItem(item.id)} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
-                                    <IconSymbol name="xmark" size={18} color="#ff7675" />
+                    <View style={styles.listCard}>
+                        {personalItems.length === 0 ? (
+                            <View style={styles.emptyPersonal}>
+                                <Text style={styles.emptyText}>{t('shop.personalEmpty')}</Text>
+                            </View>
+                        ) : (
+                            personalItems.map((item, idx) => (
+                                <TouchableOpacity
+                                    key={item.id}
+                                    style={[
+                                        styles.listItem,
+                                        idx === personalItems.length - 1 && styles.listItemLast,
+                                        item.checked && styles.listItemChecked,
+                                    ]}
+                                    onPress={() => toggleItem(item.id, 'personal')}
+                                    activeOpacity={0.7}
+                                >
+                                    <IconSymbol
+                                        name={item.checked ? "checkmark.circle.fill" : "checkmark.circle"}
+                                        size={22}
+                                        color={item.checked ? Theme.colors.success : Theme.colors.borderStrong}
+                                    />
+                                    <View style={styles.itemContent}>
+                                        <Text style={[styles.itemName, item.checked && styles.textChecked]}>{item.text}</Text>
+                                    </View>
+                                    <TouchableOpacity onPress={() => deletePersonalItem(item.id)} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+                                        <IconSymbol name="xmark" size={18} color={Theme.colors.danger} />
+                                    </TouchableOpacity>
                                 </TouchableOpacity>
-                            </TouchableOpacity>
-                        ))
-                    )}
+                            ))
+                        )}
+                    </View>
                 </View>
 
-                <View style={{ height: 120 }} />
+                <View style={{ height: 140 }} />
             </ScrollView>
 
             {/* Bottom Action */}
@@ -269,10 +282,10 @@ export default function ShopScreen() {
                     activeOpacity={0.85}
                 >
                     {isProcessing ? (
-                        <ActivityIndicator color="#0f172a" />
+                        <ActivityIndicator color={Theme.colors.textOnPrimary} />
                     ) : (
                         <>
-                            <IconSymbol name="checkmark.circle.fill" size={22} color="#0f172a" />
+                            <IconSymbol name="checkmark.circle.fill" size={20} color={Theme.colors.textOnPrimary} />
                             <Text style={styles.fabText}>{t('shop.markAsPurchased')}</Text>
                         </>
                     )}
@@ -295,40 +308,42 @@ export default function ShopScreen() {
 }
 
 const styles = StyleSheet.create({
-    container: { flex: 1, backgroundColor: '#f6f8f7' },
-    header: { paddingTop: 60, paddingHorizontal: 20, paddingBottom: 16, backgroundColor: '#fff', borderBottomWidth: 1, borderColor: '#e2e8f0' },
-    headerTitle: { fontSize: 24, fontWeight: '800', color: '#0f172a' },
-    headerSubtitle: { fontSize: 14, color: '#64748b', marginTop: 4 },
+    container: { flex: 1, backgroundColor: Theme.colors.bg },
+    header: { paddingTop: 56, paddingHorizontal: Theme.spacing.xl, paddingBottom: Theme.spacing.lg, backgroundColor: Theme.colors.surface, borderBottomWidth: 1, borderColor: Theme.colors.border },
+    headerTitle: { ...Theme.typography.title, color: Theme.colors.textPrimary },
+    headerSubtitle: { ...Theme.typography.bodySmall, color: Theme.colors.textSecondary, marginTop: 4 },
 
     scrollContent: { paddingBottom: 20 },
 
-    inputContainer: { padding: 16, backgroundColor: '#fff', borderBottomWidth: 1, borderColor: '#e2e8f0' },
-    inputWrapper: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#f1f5f9', borderRadius: 12, paddingHorizontal: 14, height: 48 },
-    input: { flex: 1, marginLeft: 10, fontSize: 16, color: '#334155' },
+    inputContainer: { padding: Theme.spacing.lg, backgroundColor: Theme.colors.surface, borderBottomWidth: 1, borderColor: Theme.colors.border },
+    inputWrapper: { flexDirection: 'row', alignItems: 'center', backgroundColor: Theme.colors.surfaceMuted, borderRadius: Theme.radius.md, paddingHorizontal: 14, height: 48 },
+    input: { flex: 1, marginLeft: 10, fontSize: 15, color: Theme.colors.textPrimary },
 
-    section: { paddingHorizontal: 16, paddingTop: 20 },
-    sectionHeader: { marginBottom: 12 },
-    sectionHeaderRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 4 },
-    sectionLabel: { fontSize: 12, fontWeight: '800', color: '#64748b', letterSpacing: 1 },
-    sectionHint: { fontSize: 12, color: '#94a3b8', marginBottom: 12 },
+    section: { paddingHorizontal: Theme.spacing.xl, paddingTop: Theme.spacing.xl },
+    sectionHeader: { marginBottom: 10 },
+    sectionHeaderRow: { flexDirection: 'row', alignItems: 'center', gap: Theme.spacing.sm, marginBottom: 4 },
+    sectionLabel: { ...Theme.typography.label, color: Theme.colors.textSecondary },
+    sectionHint: { ...Theme.typography.caption, color: Theme.colors.textMuted, marginBottom: 10 },
 
-    suggestionsRow: { flexDirection: 'row', gap: 8, paddingBottom: 4 },
-    suggestionPill: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: 'rgba(19,236,109,0.08)', borderWidth: 1, borderColor: 'rgba(19,236,109,0.2)', paddingHorizontal: 14, paddingVertical: 8, borderRadius: 20 },
-    suggestionText: { fontSize: 14, fontWeight: '600', color: '#0f172a' },
+    suggestionsRow: { flexDirection: 'row', gap: Theme.spacing.sm, paddingBottom: 4 },
+    suggestionPill: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: Theme.colors.primarySoft, borderWidth: 1, borderColor: Theme.colors.borderSage, paddingHorizontal: 14, paddingVertical: 8, borderRadius: Theme.radius.pill },
+    suggestionText: { fontSize: 14, fontWeight: '600', color: Theme.colors.primaryDark },
 
-    listItem: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 14, borderBottomWidth: 1, borderColor: '#f1f5f9' },
+    listCard: { backgroundColor: Theme.colors.surface, borderRadius: Theme.radius.lg, borderWidth: 1, borderColor: Theme.colors.border, paddingHorizontal: Theme.spacing.lg, ...Theme.shadows.card },
+    listItem: { flexDirection: 'row', alignItems: 'center', gap: Theme.spacing.md, paddingVertical: 14, borderBottomWidth: 1, borderColor: Theme.colors.borderSubtle },
+    listItemLast: { borderBottomWidth: 0 },
     listItemChecked: { opacity: 0.55 },
     itemContent: { flex: 1 },
-    itemName: { fontSize: 16, fontWeight: '500', color: '#0f172a' },
-    itemSubtitle: { fontSize: 12, color: '#f39c12', fontStyle: 'italic', marginTop: 2 },
-    itemAmount: { fontSize: 13, color: '#94a3b8', fontWeight: '500' },
-    textChecked: { textDecorationLine: 'line-through', color: '#94a3b8' },
+    itemName: { fontSize: 15, fontWeight: '600', color: Theme.colors.textPrimary },
+    itemSubtitle: { fontSize: 12, color: Theme.colors.warning, fontStyle: 'italic', marginTop: 2 },
+    itemAmount: { fontSize: 13, color: Theme.colors.textMuted, fontWeight: '600' },
+    textChecked: { textDecorationLine: 'line-through', color: Theme.colors.textMuted },
 
-    emptyPersonal: { paddingVertical: 20, alignItems: 'center' },
-    emptyText: { fontSize: 13, color: '#94a3b8', textAlign: 'center' },
+    emptyPersonal: { paddingVertical: Theme.spacing.xl, alignItems: 'center' },
+    emptyText: { ...Theme.typography.bodySmall, color: Theme.colors.textMuted, textAlign: 'center' },
 
-    fabContainer: { position: 'absolute', bottom: Platform.OS === 'web' ? 80 : 0, left: 0, right: 0, paddingHorizontal: 16, paddingBottom: 20, paddingTop: 16, backgroundColor: '#f6f8f7' },
-    fabButton: { flexDirection: 'row', backgroundColor: '#13ec6d', paddingVertical: 16, paddingHorizontal: 24, borderRadius: 16, justifyContent: 'center', alignItems: 'center', gap: 8, boxShadow: '0 8px 16px rgba(19, 236, 109, 0.3)', elevation: 6 },
-    fabText: { fontSize: 16, fontWeight: '800', color: '#0f172a' },
-    fabHint: { textAlign: 'center', fontSize: 11, color: '#94a3b8', marginTop: 8 },
+    fabContainer: { position: 'absolute', bottom: Platform.OS === 'web' ? 82 : 0, left: 0, right: 0, paddingHorizontal: Theme.spacing.xl, paddingBottom: Theme.spacing.lg, paddingTop: Theme.spacing.md, backgroundColor: Theme.colors.bg, borderTopWidth: 1, borderTopColor: Theme.colors.border },
+    fabButton: { flexDirection: 'row', backgroundColor: Theme.colors.primaryDark, paddingVertical: 15, paddingHorizontal: 24, borderRadius: Theme.radius.md, justifyContent: 'center', alignItems: 'center', gap: 8, ...Theme.shadows.successCta },
+    fabText: { fontSize: 15, fontWeight: '700', color: Theme.colors.textOnPrimary },
+    fabHint: { textAlign: 'center', fontSize: 11, color: Theme.colors.textMuted, marginTop: 8 },
 });

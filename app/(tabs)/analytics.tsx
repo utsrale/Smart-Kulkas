@@ -1,4 +1,5 @@
 import { IconSymbol } from '@/components/ui/icon-symbol';
+import { Theme } from '@/constants/theme';
 import { useFocusEffect } from 'expo-router';
 import React, { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -71,15 +72,15 @@ export default function AnalyticsScreen() {
 
             // Build category stats (top wasted) — ikon/warna dipetakan per key kategori
             const catColors: Record<string, { icon: any; color: string; bg: string }> = {
-                sayur: { icon: 'leaf.fill', color: '#16a34a', bg: '#dcfce7' },
-                buah: { icon: 'applelogo', color: '#ea580c', bg: '#ffedd5' },
-                daging: { icon: 'fork.knife', color: '#dc2626', bg: '#fee2e2' },
-                ikan: { icon: 'fish.fill', color: '#0891b2', bg: '#cffafe' },
-                susu: { icon: 'carton.fill', color: '#2563eb', bg: '#dbeafe' },
-                telur: { icon: 'egg.fill', color: '#d97706', bg: '#fef3c7' },
-                bumbu: { icon: 'flame.fill', color: '#9333ea', bg: '#f3e8ff' },
-                minuman: { icon: 'drop.fill', color: '#0ea5e9', bg: '#e0f2fe' },
-                lainnya: { icon: 'archivebox.fill', color: '#64748b', bg: '#f1f5f9' },
+                sayur: { icon: 'leaf.fill', color: Theme.colors.success, bg: Theme.colors.successBg },
+                buah: { icon: 'applelogo', color: Theme.colors.accent, bg: Theme.colors.accentSoft },
+                daging: { icon: 'fork.knife', color: Theme.colors.danger, bg: Theme.colors.dangerBg },
+                ikan: { icon: 'fish.fill', color: Theme.colors.teal, bg: Theme.colors.tealBg },
+                susu: { icon: 'carton.fill', color: Theme.colors.primary, bg: Theme.colors.primarySoft },
+                telur: { icon: 'egg.fill', color: Theme.colors.warning, bg: Theme.colors.warningBg },
+                bumbu: { icon: 'flame.fill', color: Theme.colors.accent, bg: Theme.colors.accentSoft },
+                minuman: { icon: 'drop.fill', color: Theme.colors.teal, bg: Theme.colors.tealBg },
+                lainnya: { icon: 'archivebox.fill', color: Theme.colors.textSecondary, bg: Theme.colors.surfaceMuted },
             };
 
             const stats: CategoryStat[] = Object.entries(catMap)
@@ -156,10 +157,10 @@ export default function AnalyticsScreen() {
                         <View style={styles.chartContainer}>
                             <Svg width={130} height={130} viewBox="0 0 120 120">
                                 {/* Background circle */}
-                                <Circle cx={60} cy={60} r={45} stroke="#e2e8f0" strokeWidth={10} fill="none" />
+                                <Circle cx={60} cy={60} r={45} stroke={Theme.colors.border} strokeWidth={11} fill="none" />
                                 {/* Consumed arc */}
                                 <Circle
-                                    cx={60} cy={60} r={45} stroke="#13ec6d" strokeWidth={10} fill="none"
+                                    cx={60} cy={60} r={45} stroke={Theme.colors.success} strokeWidth={11} fill="none"
                                     strokeDasharray={`${consumedDash} ${circumference}`}
                                     strokeDashoffset={0} strokeLinecap="round"
                                     rotation={-90} origin="60, 60"
@@ -167,7 +168,7 @@ export default function AnalyticsScreen() {
                                 {/* Wasted arc */}
                                 {wastedPct > 0 && (
                                     <Circle
-                                        cx={60} cy={60} r={45} stroke="#f87171" strokeWidth={10} fill="none"
+                                        cx={60} cy={60} r={45} stroke={Theme.colors.danger} strokeWidth={11} fill="none"
                                         strokeDasharray={`${wastedDash} ${circumference}`}
                                         strokeDashoffset={-consumedDash} strokeLinecap="round"
                                         rotation={-90} origin="60, 60"
@@ -182,14 +183,14 @@ export default function AnalyticsScreen() {
 
                         <View style={styles.legendColumn}>
                             <View style={styles.legendItem}>
-                                <View style={[styles.legendDot, { backgroundColor: '#13ec6d' }]} />
+                                <View style={[styles.legendDot, { backgroundColor: Theme.colors.success }]} />
                                 <View>
                                     <Text style={styles.legendLabel}>{t('analytics.consumed')}</Text>
                                     <Text style={styles.legendValue}>{consumedKg} kg ({consumedPct}%)</Text>
                                 </View>
                             </View>
                             <View style={styles.legendItem}>
-                                <View style={[styles.legendDot, { backgroundColor: '#f87171' }]} />
+                                <View style={[styles.legendDot, { backgroundColor: Theme.colors.danger }]} />
                                 <View>
                                     <Text style={styles.legendLabel}>{t('analytics.wasted')}</Text>
                                     <Text style={styles.legendValue}>{wastedKg} kg ({wastedPct}%)</Text>
@@ -203,19 +204,19 @@ export default function AnalyticsScreen() {
                 <View style={styles.statsGrid}>
                     <View style={styles.statCard}>
                         <View style={styles.statIconRow}>
-                            <Text style={{ fontSize: 18 }}>💰</Text>
+                            <Text style={{ fontSize: 17 }}>💰</Text>
                             <Text style={styles.statLabel}>{t('analytics.savings')}</Text>
                         </View>
                         <Text style={styles.statValue}>Rp {savingsRp.toLocaleString('id-ID')}</Text>
                         <Text style={styles.statHint}>{t('analytics.savingsHint')}</Text>
                     </View>
-                    <View style={[styles.statCard, styles.statCardGreen]}>
+                    <View style={[styles.statCard, styles.statCardPrimary]}>
                         <View style={styles.statIconRow}>
-                            <Text style={{ fontSize: 18 }}>🌍</Text>
-                            <Text style={[styles.statLabel, { color: '#0f172a' }]}>{t('analytics.ecoImpact')}</Text>
+                            <Text style={{ fontSize: 17 }}>🌍</Text>
+                            <Text style={[styles.statLabel, { color: Theme.colors.textOnPrimary }]}>{t('analytics.ecoImpact')}</Text>
                         </View>
-                        <Text style={[styles.statValue, { color: '#0f172a' }]}>-{co2Reduced} kg</Text>
-                        <Text style={[styles.statHint, { color: '#0f172a', opacity: 0.7 }]}>{t('analytics.co2Hint')}</Text>
+                        <Text style={[styles.statValue, { color: Theme.colors.textOnPrimary }]}>-{co2Reduced} kg</Text>
+                        <Text style={[styles.statHint, { color: Theme.colors.textOnPrimary, opacity: 0.85 }]}>{t('analytics.co2Hint')}</Text>
                     </View>
                 </View>
 
@@ -252,7 +253,7 @@ export default function AnalyticsScreen() {
                         <Text style={styles.sectionTitle}>{t('analytics.topWasted')}</Text>
                         <View style={styles.emptyCard}>
                             <View style={styles.emptyIconCircle}>
-                                <IconSymbol name="checkmark.seal.fill" size={28} color="#15803d" />
+                                <IconSymbol name="checkmark.seal.fill" size={28} color={Theme.colors.primary} />
                             </View>
                             <Text style={styles.emptyText}>{t('analytics.noWaste')}</Text>
                         </View>
@@ -262,12 +263,12 @@ export default function AnalyticsScreen() {
                 {/* Tip Card */}
                 <View style={styles.tipCard}>
                     <View style={{ marginTop: 2 }}>
-                        <IconSymbol name="sparkles" size={24} color="#13ec6d" />
+                        <IconSymbol name="sparkles" size={22} color={Theme.colors.accent} />
                     </View>
                     <View style={styles.tipContent}>
                         <Text style={styles.tipTitle}>{t('analytics.aiInsights')}</Text>
                         {isLoadingTip ? (
-                            <ActivityIndicator size="small" color="#13ec6d" style={{ alignSelf: 'flex-start', marginTop: 4 }} />
+                            <ActivityIndicator size="small" color={Theme.colors.accent} style={{ alignSelf: 'flex-start', marginTop: 4 }} />
                         ) : (
                             <Text style={styles.tipText}>{aiTip || t('analytics.tipFallback')}</Text>
                         )}
@@ -281,58 +282,58 @@ export default function AnalyticsScreen() {
 }
 
 const styles = StyleSheet.create({
-    container: { flex: 1, backgroundColor: '#f6f8f7' },
-    header: { paddingTop: 60, paddingHorizontal: 20, paddingBottom: 16, backgroundColor: '#fff', borderBottomWidth: 1, borderColor: '#e2e8f0' },
-    headerTitle: { fontSize: 24, fontWeight: '800', color: '#0f172a' },
-    headerSubtitle: { fontSize: 14, color: '#64748b', marginTop: 4 },
-    scrollContent: { padding: 16, paddingBottom: 100 },
+    container: { flex: 1, backgroundColor: Theme.colors.bg },
+    header: { paddingTop: 56, paddingHorizontal: Theme.spacing.xl, paddingBottom: Theme.spacing.lg, backgroundColor: Theme.colors.surface, borderBottomWidth: 1, borderColor: Theme.colors.border },
+    headerTitle: { ...Theme.typography.title, color: Theme.colors.textPrimary },
+    headerSubtitle: { ...Theme.typography.bodySmall, color: Theme.colors.textSecondary, marginTop: 4 },
+    scrollContent: { padding: Theme.spacing.xl, paddingBottom: 110 },
 
     // Donut Card
-    card: { backgroundColor: '#fff', borderRadius: 16, padding: 20, marginBottom: 16, borderWidth: 1, borderColor: 'rgba(19,236,109,0.06)', boxShadow: '0 2px 4px rgba(0, 0, 0, 0.04)', elevation: 2 },
-    cardTitle: { fontSize: 16, fontWeight: '700', color: '#0f172a', marginBottom: 16 },
+    card: { backgroundColor: Theme.colors.surface, borderRadius: Theme.radius.lg, padding: Theme.spacing.xl, marginBottom: Theme.spacing.lg, borderWidth: 1, borderColor: Theme.colors.border, ...Theme.shadows.card },
+    cardTitle: { ...Theme.typography.cardTitle, color: Theme.colors.textPrimary, marginBottom: Theme.spacing.lg },
     chartRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
     chartContainer: { position: 'relative', width: 130, height: 130, justifyContent: 'center', alignItems: 'center' },
     chartCenter: { position: 'absolute', alignItems: 'center' },
-    chartBig: { fontSize: 26, fontWeight: '800', color: '#0f172a' },
-    chartLabel: { fontSize: 9, fontWeight: '800', color: '#94a3b8', letterSpacing: 2, marginTop: 2 },
-    legendColumn: { flex: 1, paddingLeft: 20, gap: 14 },
+    chartBig: { fontSize: 24, fontWeight: '800', color: Theme.colors.textPrimary },
+    chartLabel: { fontSize: 10, fontWeight: '700', color: Theme.colors.textMuted, marginTop: 2 },
+    legendColumn: { flex: 1, paddingLeft: Theme.spacing.xl, gap: 14 },
     legendItem: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-    legendDot: { width: 12, height: 12, borderRadius: 6 },
-    legendLabel: { fontSize: 12, color: '#94a3b8', fontWeight: '500' },
-    legendValue: { fontSize: 14, fontWeight: '700', color: '#0f172a' },
+    legendDot: { width: 11, height: 11, borderRadius: 6 },
+    legendLabel: { ...Theme.typography.caption, color: Theme.colors.textSecondary },
+    legendValue: { fontSize: 14, fontWeight: '700', color: Theme.colors.textPrimary },
 
     // Stats Grid
-    statsGrid: { flexDirection: 'row', gap: 12, marginBottom: 16 },
-    statCard: { flex: 1, backgroundColor: '#fff', borderRadius: 16, padding: 18, borderWidth: 1, borderColor: 'rgba(19,236,109,0.06)', boxShadow: '0 2px 4px rgba(0, 0, 0, 0.04)', elevation: 2 },
-    statCardGreen: { backgroundColor: '#13ec6d', borderColor: 'transparent' },
+    statsGrid: { flexDirection: 'row', gap: Theme.spacing.md, marginBottom: Theme.spacing.xl },
+    statCard: { flex: 1, backgroundColor: Theme.colors.surface, borderRadius: Theme.radius.lg, padding: 18, borderWidth: 1, borderColor: Theme.colors.border, ...Theme.shadows.card },
+    statCardPrimary: { backgroundColor: Theme.colors.primaryDark, borderColor: Theme.colors.primaryDark },
     statIconRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 10 },
-    statLabel: { fontSize: 10, fontWeight: '800', color: '#13ec6d', letterSpacing: 1 },
-    statValue: { fontSize: 20, fontWeight: '800', color: '#0f172a', marginBottom: 4 },
-    statHint: { fontSize: 10, color: '#13ec6d', fontWeight: '700' },
+    statLabel: { fontSize: 12, fontWeight: '700', color: Theme.colors.primaryDark },
+    statValue: { fontSize: 20, fontWeight: '800', color: Theme.colors.textPrimary, marginBottom: 4 },
+    statHint: { fontSize: 11, color: Theme.colors.textMuted, fontWeight: '600' },
 
     // Section
-    sectionBlock: { marginBottom: 16 },
-    sectionTitle: { fontSize: 16, fontWeight: '700', color: '#0f172a', marginBottom: 12 },
+    sectionBlock: { marginBottom: Theme.spacing.xl },
+    sectionTitle: { ...Theme.typography.sectionTitle, color: Theme.colors.textPrimary, marginBottom: Theme.spacing.md },
 
     // Category Cards
-    catCard: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#fff', borderRadius: 14, padding: 14, marginBottom: 10, borderWidth: 1, borderColor: 'rgba(19,236,109,0.06)', boxShadow: '0 1px 3px rgba(0, 0, 0, 0.03)', elevation: 1 },
-    catIcon: { width: 40, height: 40, borderRadius: 10, justifyContent: 'center', alignItems: 'center', marginRight: 12 },
+    catCard: { flexDirection: 'row', alignItems: 'center', backgroundColor: Theme.colors.surface, borderRadius: Theme.radius.md, padding: 14, marginBottom: 10, borderWidth: 1, borderColor: Theme.colors.border, ...Theme.shadows.card },
+    catIcon: { width: 40, height: 40, borderRadius: Theme.radius.sm, justifyContent: 'center', alignItems: 'center', marginRight: Theme.spacing.md },
     catContent: { flex: 1 },
-    catName: { fontSize: 14, fontWeight: '700', color: '#0f172a' },
-    catDetail: { fontSize: 12, color: '#94a3b8', marginTop: 2 },
+    catName: { fontSize: 14, fontWeight: '700', color: Theme.colors.textPrimary },
+    catDetail: { ...Theme.typography.caption, color: Theme.colors.textMuted, marginTop: 2 },
     catRight: { alignItems: 'flex-end' },
-    catWaste: { fontSize: 14, fontWeight: '700', color: '#f87171', marginBottom: 4 },
-    catBar: { width: 64, height: 4, backgroundColor: '#f1f5f9', borderRadius: 2, overflow: 'hidden' },
-    catBarFill: { height: 4, backgroundColor: '#f87171', borderRadius: 2 },
+    catWaste: { fontSize: 14, fontWeight: '700', color: Theme.colors.danger, marginBottom: 4 },
+    catBar: { width: 64, height: 5, backgroundColor: Theme.colors.surfaceMuted, borderRadius: 3, overflow: 'hidden' },
+    catBarFill: { height: 5, backgroundColor: Theme.colors.danger, borderRadius: 3 },
 
     // Empty
-    emptyCard: { backgroundColor: '#fff', borderRadius: 14, padding: 24, alignItems: 'center', borderWidth: 1, borderColor: 'rgba(19,236,109,0.06)' },
-    emptyIconCircle: { width: 56, height: 56, borderRadius: 28, backgroundColor: '#dcfce7', alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
-    emptyText: { fontSize: 14, color: '#64748b', textAlign: 'center' },
+    emptyCard: { backgroundColor: Theme.colors.surface, borderRadius: Theme.radius.md, padding: Theme.spacing.xxl, alignItems: 'center', borderWidth: 1, borderColor: Theme.colors.border },
+    emptyIconCircle: { width: 54, height: 54, borderRadius: 27, backgroundColor: Theme.colors.primarySoft, alignItems: 'center', justifyContent: 'center', marginBottom: Theme.spacing.md },
+    emptyText: { ...Theme.typography.bodySmall, color: Theme.colors.textSecondary, textAlign: 'center' },
 
     // Tip
-    tipCard: { flexDirection: 'row', alignItems: 'flex-start', backgroundColor: 'rgba(19,236,109,0.08)', borderWidth: 1, borderColor: 'rgba(19,236,109,0.2)', borderRadius: 14, padding: 16, gap: 14 },
+    tipCard: { flexDirection: 'row', alignItems: 'flex-start', backgroundColor: Theme.colors.accentSoft, borderWidth: 1, borderColor: Theme.colors.accentBorder, borderRadius: Theme.radius.md, padding: Theme.spacing.lg, gap: 12 },
     tipContent: { flex: 1 },
-    tipTitle: { fontSize: 14, fontWeight: '700', color: '#0f172a', marginBottom: 4 },
-    tipText: { fontSize: 13, color: '#475569', lineHeight: 20 },
+    tipTitle: { fontSize: 14, fontWeight: '700', color: Theme.colors.accent, marginBottom: 4 },
+    tipText: { ...Theme.typography.bodySmall, color: Theme.colors.textSecondary, lineHeight: 20 },
 });

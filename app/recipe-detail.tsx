@@ -1,6 +1,7 @@
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import { ConfirmModal } from '@/components/ui/confirm-modal';
 import { showToast } from '@/components/ui/toast';
+import { Theme } from '@/constants/theme';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -94,19 +95,20 @@ export default function RecipeDetailScreen() {
     if (!recipe) {
         return (
             <View style={styles.loadingContainer}>
-                <ActivityIndicator size="large" color="#13ec6d" />
+                <ActivityIndicator size="large" color={Theme.colors.primary} />
             </View>
         );
     }
 
-    const difficultyColor = recipe.difficulty === 'Easy' ? '#f39c12' : recipe.difficulty === 'Medium' ? '#e67e22' : '#e74c3c';
+    const difficultyColor = recipe.difficulty === 'Easy' ? Theme.colors.success : recipe.difficulty === 'Medium' ? Theme.colors.warning : Theme.colors.danger;
+    const difficultyBg = recipe.difficulty === 'Easy' ? Theme.colors.successBg : recipe.difficulty === 'Medium' ? Theme.colors.warningBg : Theme.colors.dangerBg;
 
     return (
         <View style={styles.container}>
             {/* Header */}
             <View style={styles.header}>
                 <TouchableOpacity style={styles.headerBtn} onPress={() => router.back()}>
-                    <IconSymbol name="arrow.left" size={22} color="#0f172a" />
+                    <IconSymbol name="arrow.left" size={22} color={Theme.colors.textPrimary} />
                 </TouchableOpacity>
                 <Text style={styles.headerTitle} numberOfLines={1}>{recipe.title}</Text>
                 <View style={styles.headerBtn} />
@@ -120,14 +122,14 @@ export default function RecipeDetailScreen() {
                     <Text style={styles.recipeDesc}>{recipe.description}</Text>
                     <View style={styles.metaRow}>
                         <View style={styles.metaBadge}>
-                            <IconSymbol name="clock.fill" size={16} color="#64748b" />
+                            <IconSymbol name="clock.fill" size={15} color={Theme.colors.textSecondary} />
                             <Text style={styles.metaText}>{recipe.prepTime}</Text>
                         </View>
-                        <View style={[styles.metaBadge, { backgroundColor: '#fef3c7' }]}>
+                        <View style={[styles.metaBadge, { backgroundColor: difficultyBg }]}>
                             <Text style={[styles.metaText, { color: difficultyColor }]}>🔥 {recipe.difficulty}</Text>
                         </View>
-                        <View style={styles.metaBadge}>
-                            <Text style={styles.metaText}>⚡ {recipe.calories}</Text>
+                        <View style={[styles.metaBadge, { backgroundColor: Theme.colors.accentSoft }]}>
+                            <Text style={[styles.metaText, { color: Theme.colors.accent }]}>⚡ {recipe.calories}</Text>
                         </View>
                     </View>
                 </View>
@@ -152,7 +154,7 @@ export default function RecipeDetailScreen() {
                             <IconSymbol
                                 name={checkedFridge.has(idx) ? "checkmark.circle.fill" : "checkmark.circle"}
                                 size={24}
-                                color={checkedFridge.has(idx) ? "#2ecc71" : "#cbd5e1"}
+                                color={checkedFridge.has(idx) ? Theme.colors.success : Theme.colors.borderStrong}
                             />
                             <View style={styles.fridgeItemContent}>
                                 <Text style={[styles.fridgeItemName, checkedFridge.has(idx) && styles.textChecked]}>{item.name}</Text>
@@ -176,7 +178,7 @@ export default function RecipeDetailScreen() {
                                 <IconSymbol
                                     name={checkedPantry.has(idx) ? "checkmark.circle.fill" : "checkmark.circle"}
                                     size={20}
-                                    color={checkedPantry.has(idx) ? "#2ecc71" : "#cbd5e1"}
+                                    color={checkedPantry.has(idx) ? Theme.colors.success : Theme.colors.borderStrong}
                                 />
                                 <Text style={[styles.pantryText, checkedPantry.has(idx) && styles.textChecked]}>{item}</Text>
                             </TouchableOpacity>
@@ -218,10 +220,10 @@ export default function RecipeDetailScreen() {
                     activeOpacity={0.85}
                 >
                     {isFinishing ? (
-                        <ActivityIndicator color="#0f172a" />
+                        <ActivityIndicator color={Theme.colors.textOnPrimary} />
                     ) : (
                         <>
-                            <IconSymbol name="checkmark.circle.fill" size={22} color="#0f172a" />
+                            <IconSymbol name="checkmark.circle.fill" size={20} color={Theme.colors.textOnPrimary} />
                             <Text style={styles.fabText}>{t('recipeDetail.doneBtn')}</Text>
                         </>
                     )}
@@ -244,64 +246,63 @@ export default function RecipeDetailScreen() {
 }
 
 const styles = StyleSheet.create({
-    container: { flex: 1, backgroundColor: '#f6f8f7' },
-    loadingContainer: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#f6f8f7' },
+    container: { flex: 1, backgroundColor: Theme.colors.bg },
+    loadingContainer: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: Theme.colors.bg },
 
     // Header
-    header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingTop: 50, paddingBottom: 12, paddingHorizontal: 16, backgroundColor: '#fff', borderBottomWidth: 1, borderColor: '#e2e8f0' },
+    header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingTop: 50, paddingBottom: 12, paddingHorizontal: Theme.spacing.lg, backgroundColor: Theme.colors.surface, borderBottomWidth: 1, borderColor: Theme.colors.border },
     headerBtn: { width: 40, height: 40, borderRadius: 20, justifyContent: 'center', alignItems: 'center' },
-    headerTitle: { fontSize: 15, fontWeight: '700', color: '#0f172a', maxWidth: 200, textAlign: 'center' },
+    headerTitle: { fontSize: 15, fontWeight: '700', color: Theme.colors.textPrimary, maxWidth: 220, textAlign: 'center' },
 
     scrollContent: { paddingBottom: 20 },
 
-
     // Title Section
-    titleSection: { paddingHorizontal: 20, paddingTop: 20, paddingBottom: 16 },
-    recipeTitle: { fontSize: 28, fontWeight: '800', color: '#0f172a', marginBottom: 8 },
-    recipeDesc: { fontSize: 15, color: '#64748b', lineHeight: 22, marginBottom: 16 },
-    metaRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-    metaBadge: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: '#f1f5f9', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 10 },
-    metaText: { fontSize: 13, fontWeight: '600', color: '#475569' },
+    titleSection: { paddingHorizontal: Theme.spacing.xl, paddingTop: Theme.spacing.xl, paddingBottom: Theme.spacing.lg },
+    recipeTitle: { fontSize: 26, fontWeight: '800', color: Theme.colors.textPrimary, marginBottom: 8 },
+    recipeDesc: { ...Theme.typography.body, color: Theme.colors.textSecondary, marginBottom: Theme.spacing.lg },
+    metaRow: { flexDirection: 'row', flexWrap: 'wrap', gap: Theme.spacing.sm },
+    metaBadge: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: Theme.colors.surfaceMuted, paddingHorizontal: 12, paddingVertical: 6, borderRadius: Theme.radius.sm },
+    metaText: { fontSize: 13, fontWeight: '600', color: Theme.colors.textSecondary },
 
-    divider: { height: 1, backgroundColor: '#e2e8f0', marginHorizontal: 20, marginVertical: 8 },
+    divider: { height: 1, backgroundColor: Theme.colors.border, marginHorizontal: Theme.spacing.xl, marginVertical: 6 },
 
     // Sections
-    section: { paddingHorizontal: 20, paddingVertical: 16 },
-    sectionHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
-    sectionTitle: { fontSize: 18, fontWeight: '700', color: '#0f172a' },
-    sectionTitleSmall: { fontSize: 16, fontWeight: '700', color: '#0f172a', marginBottom: 12 },
-    sectionTitleLarge: { fontSize: 22, fontWeight: '800', color: '#0f172a', marginBottom: 16 },
-    countBadge: { backgroundColor: '#dcfce7', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 8 },
-    countText: { fontSize: 12, fontWeight: '700', color: '#16a34a' },
+    section: { paddingHorizontal: Theme.spacing.xl, paddingVertical: Theme.spacing.lg },
+    sectionHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: Theme.spacing.md },
+    sectionTitle: { ...Theme.typography.sectionTitle, color: Theme.colors.textPrimary },
+    sectionTitleSmall: { ...Theme.typography.cardTitle, color: Theme.colors.textPrimary, marginBottom: Theme.spacing.md },
+    sectionTitleLarge: { fontSize: 20, fontWeight: '800', color: Theme.colors.textPrimary, marginBottom: Theme.spacing.lg },
+    countBadge: { backgroundColor: Theme.colors.successBg, paddingHorizontal: 10, paddingVertical: 4, borderRadius: Theme.radius.sm },
+    countText: { fontSize: 12, fontWeight: '700', color: Theme.colors.successDark },
 
     // Fridge Items
-    fridgeItem: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, backgroundColor: '#fff', borderRadius: 14, marginBottom: 10, borderWidth: 1, borderColor: '#e2e8f0', boxShadow: '0 1px 3px rgba(0, 0, 0, 0.04)', elevation: 1 },
-    fridgeItemChecked: { opacity: 0.65, backgroundColor: '#f8fafc' },
+    fridgeItem: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, backgroundColor: Theme.colors.surface, borderRadius: Theme.radius.md, marginBottom: 10, borderWidth: 1, borderColor: Theme.colors.border, ...Theme.shadows.card },
+    fridgeItemChecked: { opacity: 0.6, backgroundColor: Theme.colors.surfaceMuted },
     fridgeItemContent: { flex: 1 },
-    fridgeItemName: { fontSize: 16, fontWeight: '700', color: '#0f172a' },
-    fridgeItemAmount: { fontSize: 13, color: '#94a3b8', marginTop: 2 },
+    fridgeItemName: { fontSize: 15, fontWeight: '700', color: Theme.colors.textPrimary },
+    fridgeItemAmount: { ...Theme.typography.bodySmall, color: Theme.colors.textMuted, marginTop: 2 },
 
     // Pantry
-    pantryItem: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10, borderBottomWidth: 1, borderColor: '#f1f5f9' },
-    pantryText: { fontSize: 15, color: '#475569' },
+    pantryItem: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10, borderBottomWidth: 1, borderColor: Theme.colors.borderSubtle },
+    pantryText: { fontSize: 15, color: Theme.colors.textSecondary },
 
-    textChecked: { textDecorationLine: 'line-through', color: '#94a3b8' },
+    textChecked: { textDecorationLine: 'line-through', color: Theme.colors.textMuted },
 
     // Timeline
     timeline: { paddingLeft: 4 },
-    timelineStep: { flexDirection: 'row', minHeight: 80 },
+    timelineStep: { flexDirection: 'row', minHeight: 76 },
     timelineLeft: { width: 36, alignItems: 'center' },
-    stepCircle: { width: 32, height: 32, borderRadius: 16, backgroundColor: '#fff', borderWidth: 2, borderColor: '#cbd5e1', justifyContent: 'center', alignItems: 'center', zIndex: 1 },
-    stepCircleActive: { backgroundColor: '#13ec6d', borderColor: '#13ec6d' },
-    stepNum: { fontSize: 13, fontWeight: '700', color: '#94a3b8' },
-    stepNumActive: { color: '#0f172a' },
-    timelineLine: { flex: 1, width: 2, backgroundColor: '#e2e8f0', marginVertical: 4 },
-    stepContent: { flex: 1, paddingLeft: 14, paddingBottom: 20 },
-    stepText: { fontSize: 15, color: '#475569', lineHeight: 24 },
+    stepCircle: { width: 32, height: 32, borderRadius: 16, backgroundColor: Theme.colors.surface, borderWidth: 1.5, borderColor: Theme.colors.border, justifyContent: 'center', alignItems: 'center', zIndex: 1 },
+    stepCircleActive: { backgroundColor: Theme.colors.primaryDark, borderColor: Theme.colors.primaryDark },
+    stepNum: { fontSize: 13, fontWeight: '700', color: Theme.colors.textSecondary },
+    stepNumActive: { color: Theme.colors.textOnPrimary },
+    timelineLine: { flex: 1, width: 2, backgroundColor: Theme.colors.border, marginVertical: 4 },
+    stepContent: { flex: 1, paddingLeft: 14, paddingBottom: Theme.spacing.xl },
+    stepText: { ...Theme.typography.body, color: Theme.colors.textSecondary, lineHeight: 24 },
 
     // FAB
-    fabContainer: { position: 'absolute', bottom: 0, left: 0, right: 0, paddingHorizontal: 16, paddingBottom: 20, paddingTop: 16, backgroundColor: '#f6f8f7' },
-    fabButton: { flexDirection: 'row', backgroundColor: '#13ec6d', paddingVertical: 16, paddingHorizontal: 24, borderRadius: 16, justifyContent: 'center', alignItems: 'center', gap: 8, boxShadow: '0 8px 16px rgba(19, 236, 109, 0.3)', elevation: 6 },
-    fabText: { fontSize: 16, fontWeight: '800', color: '#0f172a' },
-    fabHint: { textAlign: 'center', fontSize: 11, color: '#94a3b8', marginTop: 8 },
+    fabContainer: { position: 'absolute', bottom: 0, left: 0, right: 0, paddingHorizontal: Theme.spacing.lg, paddingBottom: Theme.spacing.xl, paddingTop: Theme.spacing.md, backgroundColor: Theme.colors.bg, borderTopWidth: 1, borderTopColor: Theme.colors.border },
+    fabButton: { flexDirection: 'row', backgroundColor: Theme.colors.primaryDark, paddingVertical: 15, paddingHorizontal: 24, borderRadius: Theme.radius.md, justifyContent: 'center', alignItems: 'center', gap: 8, ...Theme.shadows.successCta },
+    fabText: { fontSize: 15, fontWeight: '700', color: Theme.colors.textOnPrimary },
+    fabHint: { textAlign: 'center', fontSize: 11, color: Theme.colors.textMuted, marginTop: 8 },
 });

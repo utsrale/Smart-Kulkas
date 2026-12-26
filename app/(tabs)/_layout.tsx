@@ -5,6 +5,7 @@ import { Platform, StyleSheet, View } from 'react-native';
 
 import { HapticTab } from '@/components/haptic-tab';
 import { IconSymbol } from '@/components/ui/icon-symbol';
+import { Theme } from '@/constants/theme';
 
 export default function TabLayout() {
   const { t } = useTranslation();
@@ -16,20 +17,20 @@ export default function TabLayout() {
     <View style={styles.container}>
       <Tabs
         screenOptions={{
-          tabBarActiveTintColor: '#2ecc71',
-          tabBarInactiveTintColor: '#a4b0be',
+          tabBarActiveTintColor: Theme.colors.primary,
+          tabBarInactiveTintColor: Theme.colors.textMuted,
           headerShown: false,
           tabBarButton: HapticTab,
           tabBarLabelStyle: {
             fontSize: 12,
-            lineHeight: 18,
+            lineHeight: 16,
             fontWeight: '600',
           },
           tabBarStyle: {
-            borderTopWidth: 0,
-            elevation: 10,
-            boxShadow: '0 -3px 10px rgba(0, 0, 0, 0.05)',
-            backgroundColor: '#fff',
+            borderTopWidth: 1,
+            borderTopColor: Theme.colors.border,
+            ...Theme.shadows.sheet,
+            backgroundColor: Theme.colors.surface,
             height: tabBarHeight,
             paddingBottom: tabBarPaddingBottom,
             paddingTop: 10,
@@ -40,35 +41,35 @@ export default function TabLayout() {
           name="index"
           options={{
             title: t('tabs.fridge'),
-            tabBarIcon: ({ color }) => <IconSymbol size={28} name="refrigerator" color={color} />,
+            tabBarIcon: ({ color }) => <IconSymbol size={24} name="refrigerator" color={color} />,
           }}
         />
         <Tabs.Screen
           name="recipes"
           options={{
             title: t('tabs.recipes'),
-            tabBarIcon: ({ color }) => <IconSymbol size={28} name="book.fill" color={color} />,
+            tabBarIcon: ({ color }) => <IconSymbol size={24} name="book.fill" color={color} />,
           }}
         />
         <Tabs.Screen
           name="shop"
           options={{
             title: t('tabs.shop'),
-            tabBarIcon: ({ color }) => <IconSymbol size={28} name="cart.fill" color={color} />,
+            tabBarIcon: ({ color }) => <IconSymbol size={24} name="cart.fill" color={color} />,
           }}
         />
         <Tabs.Screen
           name="analytics"
           options={{
             title: t('tabs.analytics'),
-            tabBarIcon: ({ color }) => <IconSymbol size={28} name="chart.bar.fill" color={color} />,
+            tabBarIcon: ({ color }) => <IconSymbol size={24} name="chart.bar.fill" color={color} />,
           }}
         />
         <Tabs.Screen
           name="settings"
           options={{
             title: t('tabs.settings'),
-            tabBarIcon: ({ color }) => <IconSymbol size={28} name="gearshape.fill" color={color} />,
+            tabBarIcon: ({ color }) => <IconSymbol size={24} name="gearshape.fill" color={color} />,
           }}
         />
       </Tabs>

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, StyleSheet, Text, View } from 'react-native';
+import { Theme } from '@/constants/theme';
 import { IconSymbol } from './icon-symbol';
 
 export type ToastType = 'success' | 'error' | 'info';
@@ -15,9 +16,9 @@ const TOAST_STYLES: Record<ToastType, {
     bg: string;
     border: string;
 }> = {
-    success: { icon: 'checkmark.circle.fill', color: '#16a34a', bg: '#dcfce7', border: '#86efac' },
-    error: { icon: 'exclamationmark.triangle.fill', color: '#dc2626', bg: '#fee2e2', border: '#fca5a5' },
-    info: { icon: 'exclamationmark.circle.fill', color: '#0ea5e9', bg: '#e0f2fe', border: '#7dd3fc' },
+    success: { icon: 'checkmark.circle.fill', color: Theme.colors.success, bg: Theme.colors.successBg, border: Theme.colors.successBorder },
+    error: { icon: 'exclamationmark.triangle.fill', color: Theme.colors.danger, bg: Theme.colors.dangerBg, border: Theme.colors.dangerBorder },
+    info: { icon: 'exclamationmark.circle.fill', color: Theme.colors.info, bg: Theme.colors.infoBg, border: Theme.colors.infoBorder },
 };
 
 // Registrasi global agar showToast bisa dipanggil dari mana saja setelah AppToast ter-mount.
@@ -89,20 +90,19 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         gap: 10,
-        borderRadius: 14,
+        borderRadius: Theme.radius.md,
         borderWidth: 1,
-        paddingHorizontal: 16,
+        paddingHorizontal: Theme.spacing.lg,
         paddingVertical: 14,
-        marginHorizontal: 16,
+        marginHorizontal: Theme.spacing.lg,
         maxWidth: 480,
         width: '92%',
-        boxShadow: '0 8px 20px rgba(15, 23, 42, 0.12)',
-        elevation: 8,
+        ...Theme.shadows.elevated,
     },
     text: {
         flex: 1,
         fontSize: 14,
         fontWeight: '600',
-        color: '#0f172a',
+        color: Theme.colors.textPrimary,
     },
 });

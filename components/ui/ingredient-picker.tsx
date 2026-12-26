@@ -1,3 +1,4 @@
+import { Theme } from '@/constants/theme';
 import { CATEGORY_KEYS, CATEGORIES } from '@/src/utils/categoryDefaults';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -90,18 +91,18 @@ export function IngredientPicker({
 
                     {/* Search */}
                     <View style={styles.searchWrap}>
-                        <IconSymbol name="magnifyingglass" size={18} color="#94a3b8" />
+                        <IconSymbol name="magnifyingglass" size={18} color={Theme.colors.textMuted} />
                         <TextInput
                             style={styles.searchInput}
                             placeholder={t('recipes.searchPlaceholder')}
-                            placeholderTextColor="#94a3b8"
+                            placeholderTextColor={Theme.colors.textMuted}
                             value={query}
                             onChangeText={setQuery}
                             autoCorrect={false}
                         />
                         {query.length > 0 && (
                             <TouchableOpacity onPress={() => setQuery('')} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
-                                <IconSymbol name="xmark" size={18} color="#94a3b8" />
+                                <IconSymbol name="xmark" size={18} color={Theme.colors.textMuted} />
                             </TouchableOpacity>
                         )}
                     </View>
@@ -143,7 +144,7 @@ export function IngredientPicker({
                                                 <IconSymbol
                                                     name={isSelected ? 'checkmark.circle.fill' : 'checkmark.circle'}
                                                     size={22}
-                                                    color={isSelected ? '#13ec6d' : '#cbd5e1'}
+                                                    color={isSelected ? Theme.colors.success : Theme.colors.borderStrong}
                                                 />
                                                 <Text style={[styles.rowName, isSelected && styles.rowNameSelected]}>
                                                     {item.name}
@@ -191,17 +192,18 @@ const styles = StyleSheet.create({
     },
     backdrop: {
         ...StyleSheet.absoluteFillObject,
-        backgroundColor: 'rgba(15, 23, 42, 0.5)',
+        backgroundColor: Theme.colors.overlay,
     },
     sheet: {
-        backgroundColor: '#fff',
-        borderTopLeftRadius: 24,
-        borderTopRightRadius: 24,
-        paddingTop: 20,
-        paddingHorizontal: 20,
+        backgroundColor: Theme.colors.surface,
+        borderTopLeftRadius: Theme.radius.xl,
+        borderTopRightRadius: Theme.radius.xl,
+        borderTopWidth: 1,
+        borderColor: Theme.colors.border,
+        paddingTop: Theme.spacing.xl,
+        paddingHorizontal: Theme.spacing.xl,
         maxHeight: '78%',
-        boxShadow: '0 -8px 24px rgba(15, 23, 42, 0.12)',
-        elevation: 16,
+        ...Theme.shadows.sheet,
     },
     header: {
         flexDirection: 'row',
@@ -209,60 +211,59 @@ const styles = StyleSheet.create({
         justifyContent: 'space-between',
         marginBottom: 14,
     },
-    headerText: { flex: 1, paddingRight: 12 },
+    headerText: { flex: 1, paddingRight: Theme.spacing.md },
     title: {
         fontSize: 20,
         fontWeight: '800',
-        color: '#0f172a',
+        color: Theme.colors.textPrimary,
     },
     subtitle: {
-        fontSize: 13,
-        color: '#64748b',
-        marginTop: 4,
-        lineHeight: 18,
+        ...Theme.typography.bodySmall,
+        color: Theme.colors.textSecondary,
+        marginTop: Theme.spacing.xs,
     },
     countBadge: {
-        backgroundColor: '#dcfce7',
+        backgroundColor: Theme.colors.primarySoft,
         paddingHorizontal: 10,
         paddingVertical: 5,
-        borderRadius: 10,
+        borderRadius: Theme.radius.sm,
         minWidth: 44,
         alignItems: 'center',
     },
     countText: {
         fontSize: 13,
         fontWeight: '800',
-        color: '#16a34a',
+        color: Theme.colors.primaryDark,
     },
     searchWrap: {
         flexDirection: 'row',
         alignItems: 'center',
-        backgroundColor: '#f1f5f9',
-        borderRadius: 12,
-        paddingHorizontal: 12,
+        backgroundColor: Theme.colors.surfaceMuted,
+        borderRadius: Theme.radius.md,
+        paddingHorizontal: Theme.spacing.md,
         height: 44,
-        gap: 8,
+        gap: Theme.spacing.sm,
     },
     searchInput: {
         flex: 1,
         fontSize: 15,
-        color: '#0f172a',
+        color: Theme.colors.textPrimary,
     },
     actionsRow: {
         flexDirection: 'row',
         alignItems: 'center',
         gap: 10,
-        paddingVertical: 12,
+        paddingVertical: Theme.spacing.md,
     },
     actionText: {
         fontSize: 13,
         fontWeight: '700',
-        color: '#8e44ad',
+        color: Theme.colors.accent,
     },
     actionDivider: {
         width: 1,
         height: 12,
-        backgroundColor: '#e2e8f0',
+        backgroundColor: Theme.colors.border,
     },
     list: {
         flexGrow: 0,
@@ -273,21 +274,21 @@ const styles = StyleSheet.create({
     groupHeader: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 8,
+        gap: Theme.spacing.sm,
         paddingVertical: 10,
     },
     groupIcon: { fontSize: 16 },
     groupTitle: {
         flex: 1,
         fontSize: 12,
-        fontWeight: '800',
-        color: '#94a3b8',
-        letterSpacing: 1,
+        fontWeight: '700',
+        color: Theme.colors.textMuted,
+        letterSpacing: 0.8,
     },
     groupCount: {
         fontSize: 12,
         fontWeight: '700',
-        color: '#cbd5e1',
+        color: Theme.colors.textMuted,
     },
     row: {
         flexDirection: 'row',
@@ -295,59 +296,59 @@ const styles = StyleSheet.create({
         gap: 10,
         paddingVertical: 13,
         borderBottomWidth: 1,
-        borderBottomColor: '#f1f5f9',
+        borderBottomColor: Theme.colors.borderSubtle,
     },
     rowName: {
         flex: 1,
         fontSize: 15,
         fontWeight: '600',
-        color: '#0f172a',
+        color: Theme.colors.textPrimary,
     },
     rowNameSelected: {
-        color: '#5b21b6',
+        color: Theme.colors.primaryDark,
     },
     rowDays: {
         fontSize: 12,
-        color: '#94a3b8',
+        color: Theme.colors.textMuted,
         fontStyle: 'italic',
     },
     noResult: {
-        paddingVertical: 24,
+        paddingVertical: Theme.spacing.xxl,
         textAlign: 'center',
         fontSize: 14,
-        color: '#94a3b8',
+        color: Theme.colors.textMuted,
     },
     footer: {
         flexDirection: 'row',
-        gap: 12,
+        gap: Theme.spacing.md,
         paddingTop: 14,
-        paddingBottom: 24,
+        paddingBottom: Theme.spacing.xxl,
     },
     cancelBtn: {
         flex: 1,
         paddingVertical: 15,
-        borderRadius: 14,
-        backgroundColor: '#f1f5f9',
+        borderRadius: Theme.radius.md,
+        backgroundColor: Theme.colors.surfaceMuted,
         alignItems: 'center',
     },
     cancelText: {
-        fontSize: 16,
+        fontSize: 15,
         fontWeight: '700',
-        color: '#64748b',
+        color: Theme.colors.textSecondary,
     },
     generateBtn: {
         flex: 1.6,
         paddingVertical: 15,
-        borderRadius: 14,
-        backgroundColor: '#13ec6d',
+        borderRadius: Theme.radius.md,
+        backgroundColor: Theme.colors.primaryDark,
         alignItems: 'center',
     },
     generateBtnDisabled: {
         opacity: 0.45,
     },
     generateText: {
-        fontSize: 16,
-        fontWeight: '800',
-        color: '#0f172a',
+        fontSize: 15,
+        fontWeight: '700',
+        color: Theme.colors.textOnPrimary,
     },
 });

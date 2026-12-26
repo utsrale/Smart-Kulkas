@@ -1,6 +1,7 @@
 import { ConfirmModal } from '@/components/ui/confirm-modal';
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import { showToast } from '@/components/ui/toast';
+import { Theme } from '@/constants/theme';
 import { useFocusEffect, useRouter } from 'expo-router';
 import React, { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -118,10 +119,10 @@ export default function InventoryDashboard() {
   });
 
   const ProgressBar = ({ days }: { days: number }) => {
-    let color = '#13ec6d'; // Primary from Stitch
+    let color: string = Theme.colors.success;
     let width = '100%';
-    if (days <= 2) { color = '#ef4444'; width = '15%'; } // red-500
-    else if (days <= 7) { color = '#facc15'; width = '45%'; } // yellow-400
+    if (days <= 2) { color = Theme.colors.danger; width = '18%'; }
+    else if (days <= 7) { color = Theme.colors.warningBase; width = '48%'; }
 
     return (
       <View style={styles.progressTrack}>
@@ -130,7 +131,7 @@ export default function InventoryDashboard() {
     );
   };
 
-  const ItemCard = ({ item, color, sectionDaysMax }: { item: any, color: string, sectionDaysMax: number }) => {
+  const ItemCard = ({ item, color, badgeBg }: { item: any, color: string, badgeBg: string }) => {
     // Ikon per key kategori (kategori tersimpan sebagai key, lihat normalizeCategoryKey)
     const CATEGORY_EMOJI: Record<string, string> = {
         sayur: '🥬',
@@ -159,13 +160,13 @@ export default function InventoryDashboard() {
     return (
       <View style={styles.itemCard}>
         <View style={styles.itemIconBox}>
-          <Text style={{ fontSize: 24 }}>{emoji}</Text>
+          <Text style={{ fontSize: 22 }}>{emoji}</Text>
         </View>
         <View style={styles.itemDetails}>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 12 }}>
-            <Text style={styles.itemName}>{item.itemName}</Text>
-            <View style={{ backgroundColor: `${color}20`, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6 }}>
-              <Text style={{ fontSize: 12, fontWeight: '700', color: color }}>
+          <View style={styles.itemTopRow}>
+            <Text style={styles.itemName} numberOfLines={1}>{item.itemName}</Text>
+            <View style={[styles.statusBadge, { backgroundColor: badgeBg }]}>
+              <Text style={[styles.statusBadgeText, { color }]}>
                 {item.days < 0 ? t('fridge.expired') : t('fridge.daysLeft', { count: item.days })}
               </Text>
             </View>
@@ -173,18 +174,19 @@ export default function InventoryDashboard() {
           <ProgressBar days={item.days} />
         </View>
 
-        <View style={styles.itemActions}>
-          <TouchableOpacity onPress={() => handleMarkAsDeleted(item.id, item.itemName)} style={styles.checkBtn}>
-            <IconSymbol name="trash.fill" size={24} color="#ef4444" />
-          </TouchableOpacity>
-        </View>
-
+        <TouchableOpacity
+          onPress={() => handleMarkAsDeleted(item.id, item.itemName)}
+          style={styles.deleteBtn}
+          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+        >
+          <IconSymbol name="trash.fill" size={18} color={Theme.colors.danger} />
+        </TouchableOpacity>
       </View>
     );
   };
 
   if (loading) {
-    return <View style={styles.centered}><ActivityIndicator size="large" color="#2ecc71" /></View>;
+    return <View style={styles.centered}><ActivityIndicator size="large" color={Theme.colors.primary} /></View>;
   }
 
   return (
@@ -198,7 +200,7 @@ export default function InventoryDashboard() {
             {isEditingName ? (
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                 <TextInput
-                  style={[styles.title, { borderBottomWidth: 1, borderColor: '#13ec6d', padding: 0, minWidth: 150 }]}
+                  style={[styles.title, { borderBottomWidth: 1.5, borderColor: Theme.colors.primary, padding: 0, minWidth: 150 }]}
                   value={editedName}
                   onChangeText={setEditedName}
                   onSubmitEditing={handleSaveName}
@@ -206,108 +208,116 @@ export default function InventoryDashboard() {
                   returnKeyType="done"
                 />
                 <TouchableOpacity onPress={handleSaveName} style={{ marginLeft: 8, padding: 4 }}>
-                  <IconSymbol name="checkmark.seal.fill" size={24} color="#13ec6d" />
+                  <IconSymbol name="checkmark.seal.fill" size={24} color={Theme.colors.primary} />
                 </TouchableOpacity>
               </View>
             ) : (
               <TouchableOpacity onPress={() => { setEditedName(firstName); setIsEditingName(true); }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                   <Text style={styles.title}>{t('fridge.title', { name: firstName })}</Text>
-                  <IconSymbol name="pencil" size={20} color="#94a3b8" style={{ marginLeft: 8 }} />
+                  <IconSymbol name="pencil" size={18} color={Theme.colors.textMuted} style={{ marginLeft: 8 }} />
                 </View>
               </TouchableOpacity>
             )}
           </View>
           <TouchableOpacity style={styles.bellIcon} onPress={() => setShowNotifications(true)}>
-            <IconSymbol name="bell.fill" size={24} color="#2f3542" />
+            <IconSymbol name="bell.fill" size={22} color={Theme.colors.textPrimary} />
             {soonItems.length > 0 && <View style={styles.notificationDot} />}
           </TouchableOpacity>
         </View>
 
         {/* Search */}
         <View style={styles.searchBar}>
-          <IconSymbol name="magnifyingglass" size={20} color="#a4b0be" />
+          <IconSymbol name="magnifyingglass" size={19} color={Theme.colors.textMuted} />
           <TextInput
             style={styles.searchInput}
             placeholder={t('fridge.searchPlaceholder')}
-            placeholderTextColor="#a4b0be"
+            placeholderTextColor={Theme.colors.textMuted}
             value={searchQuery}
             onChangeText={setSearchQuery}
           />
         </View>
 
-        {/* Overview Row */}
-        <Text style={[styles.sectionTitle, { marginBottom: 16 }]}>{t('fridge.overview')}</Text>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.overviewScroll}>
-          <View style={[styles.overviewCard, { borderColor: '#f1f5f9', borderWidth: 1 }]}>
-            <View style={[styles.overviewIconBg, { backgroundColor: '#13ec6d20' }]}>
-              <IconSymbol name="leaf.fill" size={20} color="#15803d" />
+        {/* Overview Row (equal-width 3-column grid so nothing clips) */}
+        <Text style={[styles.sectionTitle, { marginBottom: Theme.spacing.md }]}>{t('fridge.overview')}</Text>
+        <View style={styles.overviewRow}>
+          <View style={styles.overviewCard}>
+            <View style={[styles.overviewIconBg, { backgroundColor: Theme.colors.successBg }]}>
+              <IconSymbol name="leaf.fill" size={18} color={Theme.colors.success} />
             </View>
             <Text style={styles.overviewValue}>{stats.fresh}</Text>
-            <Text style={styles.overviewLabel}>{t('fridge.freshItems')}</Text>
+            <Text style={styles.overviewLabel} numberOfLines={1}>{t('fridge.freshItems')}</Text>
           </View>
-          <View style={[styles.overviewCard, { borderColor: '#f1f5f9', borderWidth: 1 }]}>
-            <View style={[styles.overviewIconBg, { backgroundColor: '#fef3c7' }]}>
-              <IconSymbol name="clock.fill" size={20} color="#ca8a04" />
+          <View style={styles.overviewCard}>
+            <View style={[styles.overviewIconBg, { backgroundColor: Theme.colors.warningBg }]}>
+              <IconSymbol name="clock.fill" size={18} color={Theme.colors.warningBase} />
             </View>
             <Text style={styles.overviewValue}>{stats.soon}</Text>
-            <Text style={styles.overviewLabel}>{t('fridge.useSoon')}</Text>
+            <Text style={styles.overviewLabel} numberOfLines={1}>{t('fridge.useSoon')}</Text>
           </View>
-          <View style={[styles.overviewCard, { borderColor: '#fee2e2', borderWidth: 1 }]}>
-            <View style={[styles.overviewIconBg, { backgroundColor: '#fee2e2' }]}>
-              <IconSymbol name="exclamationmark.triangle.fill" size={20} color="#b91c1c" />
+          <View style={[styles.overviewCard, { borderColor: Theme.colors.dangerBorder }]}>
+            <View style={[styles.overviewIconBg, { backgroundColor: Theme.colors.dangerBg }]}>
+              <IconSymbol name="exclamationmark.triangle.fill" size={18} color={Theme.colors.danger} />
             </View>
-            <Text style={styles.overviewValue}>{stats.expired}</Text>
-            <Text style={[styles.overviewLabel, { color: '#dc2626' }]}>{t('fridge.expiring')}</Text>
+            <Text style={[styles.overviewValue, { color: Theme.colors.danger }]}>{stats.expired}</Text>
+            <Text style={[styles.overviewLabel, { color: Theme.colors.danger }]} numberOfLines={1}>{t('fridge.expiring')}</Text>
           </View>
-        </ScrollView>
+        </View>
 
         {/* Lists */}
         {soonItems.length > 0 && (
           <View style={styles.section}>
             <View style={styles.sectionHeaderRow}>
-              <IconSymbol name="exclamationmark.circle.fill" size={18} color="#dc2626" />
-              <Text style={[styles.sectionTitle, { color: '#dc2626', flex: 1, marginLeft: 6 }]}>{t('fridge.expiringSoon')}</Text>
-              <View style={[styles.badgeCritical, { backgroundColor: '#fee2e2' }]}><Text style={[styles.badgeCriticalText, { color: '#b91c1c' }]}>{t('fridge.critical')}</Text></View>
+              <IconSymbol name="exclamationmark.circle.fill" size={18} color={Theme.colors.danger} />
+              <Text style={[styles.sectionTitle, { color: Theme.colors.danger, flex: 1, marginLeft: 6 }]}>{t('fridge.expiringSoon')}</Text>
+              <View style={[styles.badgeCritical, { backgroundColor: Theme.colors.dangerBg }]}>
+                <Text style={[styles.badgeCriticalText, { color: Theme.colors.danger }]}>{t('fridge.critical')}</Text>
+              </View>
             </View>
-            {soonItems.map(item => <ItemCard key={item.id} item={item} color="#ef4444" sectionDaysMax={2} />)}
+            {soonItems.map(item => (
+              <ItemCard key={item.id} item={item} color={Theme.colors.danger} badgeBg={Theme.colors.dangerBg} />
+            ))}
           </View>
         )}
 
         {weekItems.length > 0 && (
           <View style={styles.section}>
             <View style={styles.sectionHeaderRow}>
-              <IconSymbol name="clock.fill" size={18} color="#ca8a04" />
-              <Text style={[styles.sectionTitle, { color: '#a16207', marginLeft: 6 }]}>{t('fridge.useWithinWeek')}</Text>
+              <IconSymbol name="clock.fill" size={18} color={Theme.colors.warning} />
+              <Text style={[styles.sectionTitle, { color: Theme.colors.warning, marginLeft: 6 }]}>{t('fridge.useWithinWeek')}</Text>
             </View>
-            {weekItems.map(item => <ItemCard key={item.id} item={item} color="#ca8a04" sectionDaysMax={7} />)}
+            {weekItems.map(item => (
+              <ItemCard key={item.id} item={item} color={Theme.colors.warning} badgeBg={Theme.colors.warningBg} />
+            ))}
           </View>
         )}
 
         {freshItems.length > 0 && (
           <View style={styles.section}>
             <View style={styles.sectionHeaderRow}>
-              <IconSymbol name="checkmark.seal.fill" size={18} color="#13ec6d" />
-              <Text style={[styles.sectionTitle, { color: '#0f172a', marginLeft: 6 }]}>{t('fridge.freshGood')}</Text>
+              <IconSymbol name="checkmark.seal.fill" size={18} color={Theme.colors.success} />
+              <Text style={[styles.sectionTitle, { color: Theme.colors.textPrimary, marginLeft: 6 }]}>{t('fridge.freshGood')}</Text>
             </View>
-            {freshItems.map(item => <ItemCard key={item.id} item={item} color="#13ec6d" sectionDaysMax={14} />)}
+            {freshItems.map(item => (
+              <ItemCard key={item.id} item={item} color={Theme.colors.success} badgeBg={Theme.colors.successBg} />
+            ))}
           </View>
         )}
 
         {items.length === 0 && (
           <View style={styles.emptyContainer}>
-            <IconSymbol name="archivebox" size={48} color="#dfe6e9" />
+            <IconSymbol name="archivebox" size={48} color={Theme.colors.border} />
             <Text style={styles.emptyText}>{t('fridge.emptyTitle')}</Text>
             <Text style={styles.emptySub}>{t('fridge.emptySub')}</Text>
           </View>
         )}
 
-        <View style={{ height: 80 }} />
+        <View style={{ height: 40 }} />
       </ScrollView>
 
       {/* FAB */}
-      <TouchableOpacity style={styles.fab} onPress={() => router.push('/add')}>
-        <IconSymbol name="plus" size={32} color="#fff" />
+      <TouchableOpacity style={styles.fab} onPress={() => router.push('/add')} activeOpacity={0.85}>
+        <IconSymbol name="plus" size={28} color={Theme.colors.textOnPrimary} />
       </TouchableOpacity>
 
       <ConfirmModal
@@ -333,23 +343,23 @@ export default function InventoryDashboard() {
             <View style={styles.notifModalHeader}>
               <Text style={styles.notifModalTitle}>{t('fridge.notificationsTitle')}</Text>
               <TouchableOpacity onPress={() => setShowNotifications(false)} style={{ padding: 4 }}>
-                <IconSymbol name="xmark" size={20} color="#64748b" />
+                <IconSymbol name="xmark" size={20} color={Theme.colors.textSecondary} />
               </TouchableOpacity>
             </View>
             <ScrollView style={{ maxHeight: 350 }} showsVerticalScrollIndicator={false}>
               {soonItems.length === 0 ? (
                 <View style={{ padding: 32, alignItems: 'center' }}>
-                  <IconSymbol name="bell.slash" size={32} color="#cbd5e1" />
-                  <Text style={{ color: '#64748b', marginTop: 12 }}>{t('fridge.noAlerts')}</Text>
+                  <IconSymbol name="bell.slash" size={32} color={Theme.colors.border} />
+                  <Text style={{ color: Theme.colors.textSecondary, marginTop: 12 }}>{t('fridge.noAlerts')}</Text>
                 </View>
               ) : (
                 soonItems.map((item, index) => (
                   <View key={item.id + index} style={styles.notifCard}>
-                     <View style={[styles.notifIconBox, { backgroundColor: item.days <= 0 ? '#fee2e2' : '#fef3c7' }]}>
-                        <IconSymbol 
-                          name={item.days <= 0 ? 'exclamationmark.triangle.fill' : 'clock.fill'} 
-                          size={20} 
-                          color={item.days <= 0 ? '#ef4444' : '#d97706'} 
+                     <View style={[styles.notifIconBox, { backgroundColor: item.days <= 0 ? Theme.colors.dangerBg : Theme.colors.warningBg }]}>
+                        <IconSymbol
+                          name={item.days <= 0 ? 'exclamationmark.triangle.fill' : 'clock.fill'}
+                          size={18}
+                          color={item.days <= 0 ? Theme.colors.danger : Theme.colors.warning}
                         />
                      </View>
                      <View style={{ flex: 1 }}>
@@ -368,45 +378,46 @@ export default function InventoryDashboard() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f6f8f7' },
-  centered: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  scrollContent: { padding: 24, paddingTop: 60, paddingBottom: 100 },
-  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 },
-  greeting: { fontSize: 14, color: '#64748b', marginBottom: 4, fontWeight: '500' },
-  title: { fontSize: 24, fontWeight: 'bold', color: '#0f172a' },
-  bellIcon: { position: 'relative', padding: 8, backgroundColor: '#f1f5f9', borderRadius: 20 },
-  notificationDot: { position: 'absolute', top: 6, right: 6, width: 10, height: 10, borderRadius: 5, backgroundColor: '#ef4444', borderWidth: 2, borderColor: '#f1f5f9' },
-  searchBar: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#f8fafc', borderRadius: 12, padding: 14, marginBottom: 24, borderWidth: 1, borderColor: '#e2e8f0' },
-  searchInput: { marginLeft: 12, fontSize: 14, color: '#0f172a', flex: 1 },
-  sectionTitle: { fontSize: 18, fontWeight: 'bold', color: '#0f172a' },
-  overviewScroll: { paddingBottom: 8, gap: 16 },
-  overviewCard: { backgroundColor: '#fff', borderRadius: 16, padding: 16, width: 140, marginRight: 16, boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)', elevation: 1 },
-  overviewIconBg: { alignSelf: 'flex-start', padding: 8, borderRadius: 8, marginBottom: 16 },
-  overviewValue: { fontSize: 30, fontWeight: 'bold', color: '#0f172a', marginBottom: 2 },
-  overviewLabel: { fontSize: 14, fontWeight: '500', color: '#64748b' },
-  section: { marginBottom: 24 },
-  sectionHeaderRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 12 },
-  badgeCritical: { borderRadius: 12, paddingHorizontal: 8, paddingVertical: 4 },
-  badgeCriticalText: { fontSize: 12, fontWeight: '600' },
-  itemCard: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#fff', borderRadius: 16, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: '#f1f5f9', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.05)', elevation: 1 },
-  itemIconBox: { width: 48, height: 48, borderRadius: 12, backgroundColor: '#f8fafc', borderWidth: 1, borderColor: '#f1f5f9', justifyContent: 'center', alignItems: 'center', marginRight: 16 },
-  itemDetails: { flex: 1, marginRight: 12 },
-  itemName: { fontSize: 16, fontWeight: '700', color: '#0f172a', marginBottom: 12 },
-  progressTrack: { height: 6, backgroundColor: '#f1f5f9', borderRadius: 3, width: '100%' },
+  container: { flex: 1, backgroundColor: Theme.colors.bg },
+  centered: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: Theme.colors.bg },
+  scrollContent: { padding: Theme.spacing.xl, paddingTop: 56, paddingBottom: 140 },
+  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: Theme.spacing.xl },
+  greeting: { ...Theme.typography.bodySmall, color: Theme.colors.textSecondary, marginBottom: 2, fontWeight: '500' },
+  title: { ...Theme.typography.title, color: Theme.colors.textPrimary },
+  bellIcon: { position: 'relative', width: 42, height: 42, justifyContent: 'center', alignItems: 'center', backgroundColor: Theme.colors.surface, borderRadius: 21, borderWidth: 1, borderColor: Theme.colors.border, ...Theme.shadows.card },
+  notificationDot: { position: 'absolute', top: 8, right: 9, width: 9, height: 9, borderRadius: 5, backgroundColor: Theme.colors.danger, borderWidth: 1.5, borderColor: Theme.colors.surface },
+  searchBar: { flexDirection: 'row', alignItems: 'center', backgroundColor: Theme.colors.surface, borderRadius: Theme.radius.md, paddingHorizontal: 14, paddingVertical: 12, marginBottom: Theme.spacing.xxl, borderWidth: 1, borderColor: Theme.colors.border, ...Theme.shadows.card },
+  searchInput: { marginLeft: 10, fontSize: 15, color: Theme.colors.textPrimary, flex: 1 },
+  sectionTitle: { ...Theme.typography.sectionTitle, color: Theme.colors.textPrimary },
+  overviewRow: { flexDirection: 'row', gap: Theme.spacing.sm, marginBottom: Theme.spacing.xxl },
+  overviewCard: { flex: 1, backgroundColor: Theme.colors.surface, borderRadius: Theme.radius.lg, padding: 14, borderWidth: 1, borderColor: Theme.colors.border, ...Theme.shadows.card },
+  overviewIconBg: { alignSelf: 'flex-start', padding: 8, borderRadius: Theme.radius.sm, marginBottom: Theme.spacing.md },
+  overviewValue: { ...Theme.typography.statNumber, color: Theme.colors.textPrimary, marginBottom: 2 },
+  overviewLabel: { ...Theme.typography.caption, color: Theme.colors.textSecondary, fontWeight: '600' },
+  section: { marginBottom: Theme.spacing.xxl },
+  sectionHeaderRow: { flexDirection: 'row', alignItems: 'center', marginBottom: Theme.spacing.md },
+  badgeCritical: { borderRadius: Theme.radius.pill, paddingHorizontal: 10, paddingVertical: 4 },
+  badgeCriticalText: { fontSize: 11, fontWeight: '700' },
+  itemCard: { flexDirection: 'row', alignItems: 'center', backgroundColor: Theme.colors.surface, borderRadius: Theme.radius.lg, padding: 14, marginBottom: 10, borderWidth: 1, borderColor: Theme.colors.border, ...Theme.shadows.card },
+  itemIconBox: { width: 46, height: 46, borderRadius: Theme.radius.md, backgroundColor: Theme.colors.surfaceMuted, justifyContent: 'center', alignItems: 'center', marginRight: 14 },
+  itemDetails: { flex: 1, marginRight: 10 },
+  itemTopRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, gap: 8 },
+  itemName: { ...Theme.typography.cardTitle, color: Theme.colors.textPrimary, flexShrink: 1 },
+  statusBadge: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: Theme.radius.sm },
+  statusBadgeText: { fontSize: 11, fontWeight: '700' },
+  progressTrack: { height: 6, backgroundColor: Theme.colors.surfaceMuted, borderRadius: 3, width: '100%', overflow: 'hidden' },
   progressFill: { height: 6, borderRadius: 3 },
-  itemActions: { flexDirection: 'row', alignItems: 'center', marginLeft: 12 },
-  itemDays: { fontSize: 12, fontWeight: '700' },
-  checkBtn: { padding: 4, marginLeft: 12 },
-  emptyContainer: { alignItems: 'center', marginTop: 40 },
-  emptyText: { fontSize: 18, fontWeight: 'bold', color: '#0f172a', marginTop: 12 },
-  emptySub: { fontSize: 14, color: '#64748b', marginTop: 4 },
-  fab: { position: 'absolute', right: 24, bottom: 96, width: 56, height: 56, borderRadius: 28, backgroundColor: '#13ec6d', justifyContent: 'center', alignItems: 'center', boxShadow: '0 4px 10px rgba(19, 236, 109, 0.4)', elevation: 6 },
-  modalOverlay: { flex: 1, backgroundColor: 'rgba(15, 23, 42, 0.4)', justifyContent: 'flex-start', alignItems: 'flex-end', padding: 20, paddingTop: 100 },
-  notifModalContent: { backgroundColor: '#fff', borderRadius: 20, width: 320, boxShadow: '0 10px 20px rgba(0, 0, 0, 0.1)', elevation: 10, overflow: 'hidden' },
-  notifModalHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 16, borderBottomWidth: 1, borderBottomColor: '#f1f5f9' },
-  notifModalTitle: { fontSize: 16, fontWeight: '700', color: '#0f172a' },
-  notifCard: { flexDirection: 'row', padding: 16, borderBottomWidth: 1, borderBottomColor: '#f8fafc' },
-  notifIconBox: { width: 40, height: 40, borderRadius: 20, justifyContent: 'center', alignItems: 'center', marginRight: 12 },
-  notifTitle: { fontSize: 14, fontWeight: '600', color: '#0f172a', marginBottom: 2 },
-  notifMessage: { fontSize: 13, color: '#475569', lineHeight: 18 },
+  deleteBtn: { width: 34, height: 34, borderRadius: 17, backgroundColor: Theme.colors.dangerBg, justifyContent: 'center', alignItems: 'center' },
+  emptyContainer: { alignItems: 'center', marginTop: 48, paddingHorizontal: Theme.spacing.xl },
+  emptyText: { ...Theme.typography.sectionTitle, color: Theme.colors.textPrimary, marginTop: Theme.spacing.md },
+  emptySub: { ...Theme.typography.bodySmall, color: Theme.colors.textSecondary, marginTop: Theme.spacing.xs, textAlign: 'center' },
+  fab: { position: 'absolute', right: Theme.spacing.xl, bottom: 96, width: 56, height: 56, borderRadius: 28, backgroundColor: Theme.colors.primary, justifyContent: 'center', alignItems: 'center', ...Theme.shadows.fab },
+  modalOverlay: { flex: 1, backgroundColor: Theme.colors.overlay, justifyContent: 'flex-start', alignItems: 'flex-end', padding: Theme.spacing.xl, paddingTop: 96 },
+  notifModalContent: { backgroundColor: Theme.colors.surface, borderRadius: Theme.radius.xl, width: 320, borderWidth: 1, borderColor: Theme.colors.border, ...Theme.shadows.elevated, overflow: 'hidden' },
+  notifModalHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: Theme.spacing.lg, borderBottomWidth: 1, borderBottomColor: Theme.colors.borderSubtle },
+  notifModalTitle: { ...Theme.typography.cardTitle, color: Theme.colors.textPrimary },
+  notifCard: { flexDirection: 'row', padding: Theme.spacing.lg, borderBottomWidth: 1, borderBottomColor: Theme.colors.borderSubtle },
+  notifIconBox: { width: 38, height: 38, borderRadius: 19, justifyContent: 'center', alignItems: 'center', marginRight: Theme.spacing.md },
+  notifTitle: { fontSize: 14, fontWeight: '700', color: Theme.colors.textPrimary, marginBottom: 2 },
+  notifMessage: { ...Theme.typography.bodySmall, color: Theme.colors.textSecondary },
 });

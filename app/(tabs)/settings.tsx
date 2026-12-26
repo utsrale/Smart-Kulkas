@@ -1,6 +1,7 @@
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import { ConfirmModal } from '@/components/ui/confirm-modal';
 import { showToast } from '@/components/ui/toast';
+import { Theme } from '@/constants/theme';
 import { useFocusEffect } from 'expo-router';
 import React, { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -68,191 +69,209 @@ export default function ProfileScreen() {
     };
 
     return (
-        <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-            {/* User Info Card */}
-            <View style={styles.profileCard}>
-                <View style={styles.avatar}>
-                    <Text style={styles.avatarText}>
-                        {profileName.charAt(0).toUpperCase() || '?'}
-                    </Text>
-                </View>
-                <Text style={styles.email}>{profileName}</Text>
+        <View style={styles.container}>
+            <View style={styles.header}>
+                <Text style={styles.headerTitle}>{t('tabs.settings')}</Text>
             </View>
-
-            {/* Stats */}
-            <Text style={styles.sectionTitle}>{t('settings.inventorySummary')}</Text>
-            <View style={styles.statsRow}>
-                <View style={[styles.statCard, { borderTopColor: '#55efc4' }]}>
-                    <Text style={styles.statNumber}>{stats.active}</Text>
-                    <Text style={styles.statLabel}>{t('settings.active')}</Text>
+            <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+                {/* User Info Card */}
+                <View style={styles.profileCard}>
+                    <View style={styles.avatar}>
+                        <Text style={styles.avatarText}>
+                            {profileName.charAt(0).toUpperCase() || '?'}
+                        </Text>
+                    </View>
+                    <Text style={styles.email}>{profileName}</Text>
                 </View>
-                <View style={[styles.statCard, { borderTopColor: '#fdcb6e' }]}>
-                    <Text style={styles.statNumber}>{stats.used}</Text>
-                    <Text style={styles.statLabel}>{t('settings.used')}</Text>
+
+                {/* Stats */}
+                <Text style={styles.sectionTitle}>{t('settings.inventorySummary')}</Text>
+                <View style={styles.statsRow}>
+                    <View style={[styles.statCard, { borderTopColor: Theme.colors.success }]}>
+                        <Text style={styles.statNumber}>{stats.active}</Text>
+                        <Text style={styles.statLabel}>{t('settings.active')}</Text>
+                    </View>
+                    <View style={[styles.statCard, { borderTopColor: Theme.colors.warning }]}>
+                        <Text style={styles.statNumber}>{stats.used}</Text>
+                        <Text style={styles.statLabel}>{t('settings.used')}</Text>
+                    </View>
+                    <View style={[styles.statCard, { borderTopColor: Theme.colors.danger }]}>
+                        <Text style={styles.statNumber}>{stats.expired}</Text>
+                        <Text style={styles.statLabel}>{t('settings.expired')}</Text>
+                    </View>
                 </View>
-                <View style={[styles.statCard, { borderTopColor: '#ff7675' }]}>
-                    <Text style={styles.statNumber}>{stats.expired}</Text>
-                    <Text style={styles.statLabel}>{t('settings.expired')}</Text>
+
+                {/* Language */}
+                <Text style={styles.sectionTitle}>{t('settings.languageTitle')}</Text>
+                <View style={styles.languageRow}>
+                    {SUPPORTED_LANGUAGES.map(lang => {
+                        const active = String(i18n.language || '').startsWith(lang.code);
+                        return (
+                            <TouchableOpacity
+                                key={lang.code}
+                                style={[styles.languageBtn, active && styles.languageBtnActive]}
+                                onPress={() => changeLanguage(lang.code)}
+                                activeOpacity={0.7}
+                            >
+                                <Text style={[styles.languageBtnText, active && styles.languageBtnTextActive]}>{lang.label}</Text>
+                            </TouchableOpacity>
+                        );
+                    })}
                 </View>
-            </View>
+                <Text style={styles.localHint}>{t('settings.languageHint')}</Text>
 
-            {/* Language */}
-            <Text style={styles.sectionTitle}>{t('settings.languageTitle')}</Text>
-            <View style={styles.languageRow}>
-                {SUPPORTED_LANGUAGES.map(lang => {
-                    const active = String(i18n.language || '').startsWith(lang.code);
-                    return (
-                        <TouchableOpacity
-                            key={lang.code}
-                            style={[styles.languageBtn, active && styles.languageBtnActive]}
-                            onPress={() => changeLanguage(lang.code)}
-                            activeOpacity={0.7}
-                        >
-                            <Text style={[styles.languageBtnText, active && styles.languageBtnTextActive]}>{lang.label}</Text>
-                        </TouchableOpacity>
-                    );
-                })}
-            </View>
-            <Text style={styles.localHint}>{t('settings.languageHint')}</Text>
+                {/* Data */}
+                <Text style={[styles.sectionTitle, { marginTop: Theme.spacing.xl }]}>{t('settings.dataTitle')}</Text>
+                <TouchableOpacity style={[styles.actionButton, { borderColor: Theme.colors.dangerBorder }]} onPress={handleClearAll}>
+                    <IconSymbol name="trash.fill" size={19} color={Theme.colors.danger} />
+                    <Text style={[styles.actionText, { color: Theme.colors.danger }]}>{t('settings.clearAll')}</Text>
+                </TouchableOpacity>
+                <Text style={styles.localHint}>
+                    {t('settings.localHint')}
+                </Text>
 
-            {/* Data */}
-            <Text style={styles.sectionTitle}>{t('settings.dataTitle')}</Text>
-            <TouchableOpacity style={[styles.actionButton, { borderColor: '#ff7675' }]} onPress={handleClearAll}>
-                <IconSymbol name="trash.fill" size={20} color="#d63031" />
-                <Text style={[styles.actionText, { color: '#d63031' }]}>{t('settings.clearAll')}</Text>
-            </TouchableOpacity>
-            <Text style={styles.localHint}>
-                {t('settings.localHint')}
-            </Text>
-
-            {/* Konfirmasi hapus semua data */}
-            <ConfirmModal
-                visible={confirmVisible}
-                title={t('settings.clearConfirmTitle')}
-                message={t('settings.clearConfirmMessage')}
-                confirmText={t('settings.clearAll')}
-                type="danger"
-                onConfirm={confirmClearAll}
-                onCancel={() => setConfirmVisible(false)}
-            />
-        </ScrollView>
+                {/* Konfirmasi hapus semua data */}
+                <ConfirmModal
+                    visible={confirmVisible}
+                    title={t('settings.clearConfirmTitle')}
+                    message={t('settings.clearConfirmMessage')}
+                    confirmText={t('settings.clearAll')}
+                    type="danger"
+                    onConfirm={confirmClearAll}
+                    onCancel={() => setConfirmVisible(false)}
+                />
+            </ScrollView>
+        </View>
     );
 }
 
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#f5f6fa',
+        backgroundColor: Theme.colors.bg,
+    },
+    header: {
+        paddingTop: 56,
+        paddingHorizontal: Theme.spacing.xl,
+        paddingBottom: Theme.spacing.lg,
+        backgroundColor: Theme.colors.surface,
+        borderBottomWidth: 1,
+        borderColor: Theme.colors.border,
+    },
+    headerTitle: {
+        ...Theme.typography.title,
+        color: Theme.colors.textPrimary,
     },
     content: {
-        padding: 20,
-        paddingBottom: 40,
+        padding: Theme.spacing.xl,
+        paddingBottom: 110,
     },
     profileCard: {
-        backgroundColor: '#fff',
-        borderRadius: 16,
-        padding: 24,
+        backgroundColor: Theme.colors.surface,
+        borderRadius: Theme.radius.lg,
+        borderWidth: 1,
+        borderColor: Theme.colors.border,
+        padding: Theme.spacing.xxl,
         alignItems: 'center',
-        marginBottom: 24,
-        boxShadow: '0 2px 8px rgba(0, 0, 0, 0.05)',
-        elevation: 2,
+        marginBottom: Theme.spacing.xxl,
+        ...Theme.shadows.card,
     },
     avatar: {
         width: 72,
         height: 72,
         borderRadius: 36,
-        backgroundColor: '#0984e3',
+        backgroundColor: Theme.colors.primary,
         justifyContent: 'center',
         alignItems: 'center',
-        marginBottom: 12,
+        marginBottom: Theme.spacing.md,
     },
     avatarText: {
-        fontSize: 32,
-        fontWeight: 'bold',
-        color: '#fff',
+        fontSize: 30,
+        fontWeight: '800',
+        color: Theme.colors.textOnPrimary,
     },
     email: {
-        fontSize: 16,
-        color: '#636e72',
+        ...Theme.typography.cardTitle,
+        color: Theme.colors.textPrimary,
     },
     sectionTitle: {
-        fontSize: 18,
-        fontWeight: '700',
-        color: '#2d3436',
-        marginBottom: 12,
+        ...Theme.typography.sectionTitle,
+        color: Theme.colors.textPrimary,
+        marginBottom: Theme.spacing.md,
     },
     statsRow: {
         flexDirection: 'row',
-        gap: 12,
-        marginBottom: 32,
+        gap: Theme.spacing.sm,
+        marginBottom: Theme.spacing.xxl,
     },
     statCard: {
         flex: 1,
-        backgroundColor: '#fff',
-        borderRadius: 12,
-        padding: 16,
+        backgroundColor: Theme.colors.surface,
+        borderRadius: Theme.radius.md,
+        borderWidth: 1,
+        borderColor: Theme.colors.border,
+        padding: Theme.spacing.lg,
         alignItems: 'center',
         borderTopWidth: 4,
-        boxShadow: '0 2px 8px rgba(0, 0, 0, 0.05)',
-        elevation: 2,
+        ...Theme.shadows.card,
     },
     statNumber: {
-        fontSize: 28,
-        fontWeight: 'bold',
-        color: '#2d3436',
+        ...Theme.typography.statNumber,
+        color: Theme.colors.textPrimary,
     },
     statLabel: {
-        fontSize: 13,
-        color: '#636e72',
+        ...Theme.typography.caption,
+        color: Theme.colors.textSecondary,
         marginTop: 4,
     },
     languageRow: {
         flexDirection: 'row',
         gap: 10,
-        marginBottom: 8,
+        marginBottom: Theme.spacing.sm,
     },
     languageBtn: {
         flex: 1,
-        backgroundColor: '#fff',
-        borderRadius: 12,
+        backgroundColor: Theme.colors.surface,
+        borderRadius: Theme.radius.md,
         padding: 14,
         alignItems: 'center',
         borderWidth: 1.5,
-        borderColor: '#dfe6e9',
+        borderColor: Theme.colors.border,
     },
     languageBtnActive: {
-        borderColor: '#0984e3',
-        backgroundColor: '#eef4fd',
+        borderColor: Theme.colors.primaryDark,
+        backgroundColor: Theme.colors.primarySoft,
     },
     languageBtnText: {
         fontSize: 14,
         fontWeight: '600',
-        color: '#636e72',
+        color: Theme.colors.textSecondary,
     },
     languageBtnTextActive: {
-        color: '#0984e3',
-        fontWeight: '800',
+        color: Theme.colors.primaryDark,
+        fontWeight: '700',
     },
     actionButton: {
         flexDirection: 'row',
         alignItems: 'center',
-        backgroundColor: '#fff',
-        borderRadius: 12,
-        padding: 16,
+        backgroundColor: Theme.colors.surface,
+        borderRadius: Theme.radius.md,
+        padding: Theme.spacing.lg,
         borderWidth: 1,
-        borderColor: '#dfe6e9',
+        borderColor: Theme.colors.border,
         gap: 10,
-        marginBottom: 12,
+        marginBottom: Theme.spacing.sm,
+        ...Theme.shadows.card,
     },
     actionText: {
         fontSize: 15,
         fontWeight: '600',
-        color: '#2d3436',
+        color: Theme.colors.textPrimary,
     },
     localHint: {
-        fontSize: 12,
-        color: '#94a3b8',
+        ...Theme.typography.caption,
+        color: Theme.colors.textMuted,
         lineHeight: 18,
-        marginTop: 4,
+        marginTop: 2,
     },
 });
